@@ -109,3 +109,10 @@ test('a task list that does not load says so, instead of looking like nothing to
   await page.goto('/console')
   await expect(page.getByRole('alert')).toBeVisible()
 })
+
+test('the public demo says so, until when, and where to get your own', async ({ page }) => {
+  await serve(page, installation({ demoExpiresAt: '2027-01-05T14:30:00.000Z' }))
+  await page.goto('/console')
+  await expect(page.getByTestId('demo-banner')).toContainText('15:30')
+  await expect(page.getByRole('link', { name: 'Installeer je eigen Radjow' })).toHaveAttribute('href', 'https://radjow.example/install')
+})

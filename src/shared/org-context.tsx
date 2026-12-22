@@ -19,6 +19,8 @@ interface OrgState {
   canCreate: boolean
   // One of the installation's own admins: the console offers them the installer.
   instanceAdmin: boolean
+  // Only in the public demo: where to get a Radjow of one's own.
+  installUrl: string | null
 }
 
 interface OrgContextValue extends OrgState {
@@ -40,8 +42,8 @@ export function OrgProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     try {
-      const { memberships, canCreateOrganization, instanceAdmin } = await getMemberships()
-      setState({ orgs: memberships, canCreate: canCreateOrganization, instanceAdmin })
+      const { memberships, canCreateOrganization, instanceAdmin, installUrl = null } = await getMemberships()
+      setState({ orgs: memberships, canCreate: canCreateOrganization, instanceAdmin, installUrl })
       setError(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
@@ -70,7 +72,7 @@ export function OrgProvider({ children }: { children: ReactNode }) {
   const orgs = state?.orgs ?? []
   const currentOrg = orgs.find((o) => o.id === currentId) ?? orgs[0] ?? null
   return (
-    <OrgContext.Provider value={{ orgs, canCreate: state?.canCreate ?? false, instanceAdmin: state?.instanceAdmin ?? false, currentOrg, ready: state !== null, error, setCurrentOrgId, addOrg, reload }}>
+    <OrgContext.Provider value={{ orgs, canCreate: state?.canCreate ?? false, instanceAdmin: state?.instanceAdmin ?? false, installUrl: state?.installUrl ?? null, currentOrg, ready: state !== null, error, setCurrentOrgId, addOrg, reload }}>
       {children}
     </OrgContext.Provider>
   )

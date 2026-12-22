@@ -41,8 +41,10 @@ export interface Membership {
   name: string
   locale: Locale
   role: Role
+  // Only in the public demo: when this brewery is deleted.
+  demoExpiresAt?: string | null
 }
-export const getMemberships = () => request<{ memberships: Membership[]; canCreateOrganization: boolean; instanceAdmin: boolean }>('/memberships')
+export const getMemberships = () => request<{ memberships: Membership[]; canCreateOrganization: boolean; instanceAdmin: boolean; installUrl?: string | null }>('/memberships')
 
 export type PaymentMode = 'immediate' | 'periodic'
 

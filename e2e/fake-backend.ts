@@ -11,6 +11,7 @@ export interface Installation {
   // The installation has its installer, and this person is one of its admins.
   installer: boolean
   members: Member[]
+  demoExpiresAt?: string
 }
 
 export const brewery: Organization = { id: 'org-1', name: 'Brouwerij De Proef', locale: 'nl', address: null, warehousekeeperNo: null, warehouseNo: null, paymentMode: 'immediate', createdAt: '2027-01-01T00:00:00.000Z' }
@@ -35,7 +36,7 @@ export async function serve(page: Page, state: Installation) {
   function answer(method: string, url: string, input: () => Record<string, string>): { status: number; body: unknown } {
     const path = new URL(url).pathname.replace('/api/organizations', '')
     const ok = (body: unknown, status = 200) => ({ status, body })
-    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer })
+    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role, demoExpiresAt: state.demoExpiresAt ?? null }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer, ...(state.demoExpiresAt ? { installUrl: 'https://radjow.example' } : {}) })
     if (path === '' && method === 'POST') {
       state.org = { ...brewery, name: input().name }
       state.canCreate = false

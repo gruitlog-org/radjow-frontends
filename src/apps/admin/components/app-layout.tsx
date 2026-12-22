@@ -7,6 +7,7 @@ import { Gate } from '@/shared/gate'
 import { OrgProvider } from '@/shared/org-context'
 import { NewVersionBanner } from '@/shared/reload-when-idle'
 import { AppFooter } from './app-footer'
+import { DemoBanner } from './demo-banner'
 import { FirstBrewery } from './first-brewery'
 import { NavMain } from './nav-main'
 import { NavUser } from './nav-user'
@@ -29,13 +30,14 @@ export function AppLayout() {
             </SidebarFooter>
             <SidebarRail />
           </Sidebar>
-          <SidebarInset>
+          <SidebarInset className="min-w-0">
             <header className="flex print:hidden h-14 shrink-0 items-center gap-2 border-b px-4">
               <SidebarTrigger className="-ml-1" />
               <Brand className="ml-auto" />
             </header>
             <div className="min-w-0 flex-1 p-4 sm:p-6 print:p-0">
               <Gate first={<FirstBrewery />}>
+                <DemoBanner />
                 <NewVersionBanner />
                 <Suspense fallback={null}>
                   <Outlet />
