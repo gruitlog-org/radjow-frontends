@@ -1,0 +1,24 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "radjow-frontends",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-09-15",
+	// Only behind radjow-bff (a service binding), never on an address of its own.
+	"workers_dev": false,
+	"preview_urls": false,
+	// Next to Arcanum's ports, so both can run at once.
+	"dev": { "port": 8891, "inspector_port": 9991 },
+	"assets": {
+		// Vite's build: one page and its own bundle per screen (vite.config.ts).
+		"directory": "./dist",
+		"binding": "ASSETS",
+		// A page only at its own name, as radjow-bff asks for it: no redirect to
+		// /admin first, which would cost a second request on every page.
+		"html_handling": "none",
+		// Without this a request for an existing file never reaches
+		// worker/index.ts, and the pages go out without their
+		// Content-Security-Policy. The hashed bundles need no header.
+		"run_worker_first": ["/*", "!/assets/*"]
+	},
+	"observability": { "enabled": true }
+}

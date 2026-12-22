@@ -1,0 +1,47 @@
+// radjow-backend's errors for the person at the screen (its src/errors.ts:
+// the same codes and the same Dutch texts), plus two of the screens' own.
+const nl = {
+  not_allowed: 'Je hebt hier geen toegang toe',
+  org_creation_disabled: 'Op deze installatie kan geen brouwerij meer bijgemaakt worden',
+  not_instance_admin: 'Alleen de beheerder van deze installatie kan een brouwerij aanmaken',
+  name_required: 'Geef een naam',
+  text_too_long: 'Deze tekst is te lang (hoogstens {max} tekens)',
+  email_invalid: 'Dit is geen geldig e-mailadres',
+  already_member: 'Dit e-mailadres is al uitgenodigd of al lid',
+  member_not_found: 'Dit lid bestaat niet (meer)',
+  last_admin: 'Er moet minstens één beheerder overblijven',
+  own_membership: 'Je kan jezelf niet verwijderen - vraag het een andere beheerder',
+  not_found: 'Dit bestaat niet (meer)',
+  name_taken: 'Deze naam bestaat al',
+  reason_required: 'Geef een reden',
+  quantity_invalid: 'Geef een hoeveelheid groter dan nul',
+  number_out_of_range: 'Dit getal kan niet kloppen',
+  date_future: 'Deze datum moet nog komen',
+  unit_in_use: 'De eenheid kan niet meer veranderen: er zijn al loten van deze grondstof',
+  import_line: 'Lijn {line} klopt niet. Er is niets toegevoegd.',
+  lot_required: 'Geef een lotnummer',
+  lot_no_taken: 'Dit lotnummer bestaat al voor deze verpakking',
+  recipe_empty: 'Zet minstens één grondstof in het recept',
+  stock_too_low: 'Er is niet genoeg voorraad voor deze boeking',
+  nothing_to_record: 'De telling klopt met de voorraad: er is niets te boeken',
+  already_reversed: 'Deze boeking is al teruggedraaid',
+  reversal_is_final: 'Een teruggedraaide boeking kan je niet nog eens terugdraaien. Boek ze opnieuw.',
+  brew_in_use: 'Dit brouwsel kan niet geannuleerd worden: er zijn grondstoffen op geboekt',
+  brew_cancelled: 'Dit brouwsel is geannuleerd',
+  different_beers: 'Deze brouwsels zijn niet van hetzelfde bier',
+  shipment_incomplete: 'Een levering onder schorsing heeft een klant en een e-AD-nummer nodig',
+  week_not_over: 'Deze week is nog niet voorbij',
+  return_changed: 'De cijfers zijn intussen veranderd. Kijk ze opnieuw na.',
+  needs_a_person: 'Deze week bevat een product dat Radjow niet kan berekenen. Vraag het na bij de douane.',
+  rate_not_confirmed: 'Bevestig eerst het accijnstarief voor {year}',
+  conditions_required: 'Het verlaagde tarief geldt alleen als de brouwerij aan de voorwaarden voldoet',
+  reference_required: 'Geef het nummer dat je van de douane kreeg',
+  brew_declared: 'Dit brouwsel staat al op een brouwaangifte',
+  already_filed: 'Dit is al ingediend',
+  signed_out: 'Je bent niet meer aangemeld. Herlaad de pagina om je opnieuw aan te melden.',
+  unreachable: 'Geen verbinding. Probeer het zo meteen opnieuw.',
+}
+
+export default nl
+export type ApiErrorCode = keyof typeof nl
+export type ApiErrorMessages = Record<ApiErrorCode, string>

@@ -1,0 +1,55 @@
+{
+  "name": "radjow-frontends",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:full": "playwright test -c playwright.full.config.ts",
+    "icons": "node scripts/app-icons.mjs",
+    "build:node": "esbuild worker/node.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist-node/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start:node": "node dist-node/server.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@hono/node-server": "^2.1.11",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-router": "^1.171.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "hono": "^4.13.24",
+    "lucide-react": "^1.94.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "shadcn": "^4.24.1",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  },
+  "overrides": {
+    "@ts-morph/common": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}

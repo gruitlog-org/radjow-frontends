@@ -1,0 +1,27 @@
+# Weekly updates. Security fixes come as soon as they are published,
+# whatever the schedule: the ignores only hold back the regular ones.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tooling:
+        dependency-type: development
+      # react and react-dom must be the same version (React error #527 otherwise).
+      react:
+        patterns: ['react', 'react-dom']
+    ignore:
+      # Major versions are upgraded by hand (they change APIs).
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # init and analyze must run the same version, or CodeQL stops with a
+      # configuration error: one PR for both.
+      codeql:
+        patterns: ['github/codeql-action*']
