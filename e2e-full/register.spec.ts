@@ -313,9 +313,9 @@ test('from a sack of malt to the café, and back', async ({ browser }) => {
     await expect(office.getByRole('button', { name: 'Alles wissen' })).toHaveCount(0)
 
     // And a copy of it to go on practising in.
-    await office.getByRole('button', { name: 'Oefenkopie maken' }).click()
-    await dialog.getByRole('button', { name: 'Oefenkopie maken' }).click()
-    await expect(office.getByTestId('practice-banner')).toContainText('oefenkopie')
+    await office.getByRole('button', { name: 'Labo maken' }).click()
+    await dialog.getByRole('button', { name: 'Labo maken' }).click()
+    await expect(office.getByTestId('practice-banner')).toContainText('je labo')
     await nav('Brouwsels')
     await expect(office.getByRole('row', { name: names.beer })).toBeVisible()
     await office.goto('/console/settings/practice')
@@ -330,7 +330,7 @@ test('from a sack of malt to the café, and back', async ({ browser }) => {
     await office.goto('/console/settings/practice')
     await office.getByRole('button', { name: 'Weggooien' }).click()
     await dialog.getByRole('button', { name: 'Weggooien' }).click()
-    await expect(office.getByRole('button', { name: 'Oefenkopie maken' })).toBeVisible()
+    await expect(office.getByRole('button', { name: 'Labo maken' })).toBeVisible()
   })
   await phone.close()
   await office.close()

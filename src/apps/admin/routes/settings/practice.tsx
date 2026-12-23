@@ -131,7 +131,7 @@ function Practising({ id, copy, say }: { id: string; copy: boolean; say: (text: 
   return (
     <>
       <section className="grid gap-3">
-        <h2 className="font-medium">{t.title}</h2>
+        <h2 className="font-medium">{copy ? t.copyTitle : t.title}</h2>
         <p className="text-sm text-muted-foreground">{copy ? t.isCopy : t.text}</p>
         {error && (
           <p role="alert" className="text-sm text-destructive">

@@ -110,7 +110,7 @@ const nl = {
     copied: 'Gekopieerd',
   },
 
-  settingsNav: { brewery: 'Brouwerij', import: 'Importeren', backup: 'Back-up en export', practice: 'Oefenen en starten', preferences: 'Voorkeuren' },
+  settingsNav: { brewery: 'Brouwerij', import: 'Importeren', backup: 'Back-up en export', practice: 'Oefenen en starten', lab: 'Labo', preferences: 'Voorkeuren' },
   brewery: {
     subtitle: 'Deze gegevens komen op de registers en aangiften.',
     readOnly: 'Alleen een beheerder kan dit aanpassen.',
@@ -237,7 +237,7 @@ const fr: typeof nl = {
     copied: 'Copié',
   },
 
-  settingsNav: { brewery: 'Brasserie', import: 'Importer', backup: 'Sauvegarde et export', practice: 'Exercice et démarrage', preferences: 'Préférences' },
+  settingsNav: { brewery: 'Brasserie', import: 'Importer', backup: 'Sauvegarde et export', practice: 'Exercice et démarrage', lab: 'Labo', preferences: 'Préférences' },
   brewery: {
     subtitle: 'Ces données figurent sur les registres et les déclarations.',
     readOnly: 'Seul un administrateur peut les modifier.',
@@ -364,7 +364,7 @@ const en: typeof nl = {
     copied: 'Copied',
   },
 
-  settingsNav: { brewery: 'Brewery', import: 'Import', backup: 'Backup and export', practice: 'Practise and start', preferences: 'Preferences' },
+  settingsNav: { brewery: 'Brewery', import: 'Import', backup: 'Backup and export', practice: 'Practise and start', lab: 'Lab', preferences: 'Preferences' },
   brewery: {
     subtitle: 'These details go on the registers and declarations.',
     readOnly: 'Only an administrator can change this.',

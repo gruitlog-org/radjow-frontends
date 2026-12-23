@@ -14,7 +14,10 @@ const SETTINGS_NAV = [
 
 export default function SettingsLayout() {
   const m = useMessages(ADMIN_MESSAGES)
-  const demo = Boolean(useOrg().currentOrg?.demoExpiresAt)
+  const org = useOrg().currentOrg
+  const demo = Boolean(org?.demoExpiresAt)
+  // Started for real: practising is what the lab is for.
+  const lab = !org?.practising || Boolean(org.copyOf)
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={m.nav.settings} />
@@ -26,7 +29,7 @@ export default function SettingsLayout() {
               to={item.to}
               className="rounded-md px-3 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground data-[status=active]:bg-accent data-[status=active]:font-medium data-[status=active]:text-accent-foreground"
             >
-              {m.settingsNav[item.key]}
+              {m.settingsNav[item.key === 'practice' && lab ? 'lab' : item.key]}
             </Link>
           ))}
         </nav>
