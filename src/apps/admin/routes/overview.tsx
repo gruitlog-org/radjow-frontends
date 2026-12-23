@@ -29,6 +29,8 @@ function taskLink(task: Task, title: string) {
       return <Link to="/materials" className={style}>{title}</Link>
     case 'best_before':
       return <Link to={task.about.side === 'material' ? '/materials/$id' : '/lots/$id'} params={{ id }} className={style}>{title}</Link>
+    case 'backup':
+      return <Link to="/settings/backup" className={style}>{title}</Link>
     case 'details':
       return <Link to="/settings/brewery" className={style}>{title}</Link>
     default:
@@ -84,7 +86,7 @@ export default function OverviewPage() {
             <CardDescription>{w.subtitle}</CardDescription>
           </CardHeader>
           <CardContent>
-            <TaskList tasks={todo.tasks.filter((x) => x.kind !== 'details' || org.role === 'admin')} today={todo.today} link={taskLink} />
+            <TaskList tasks={todo.tasks.filter((x) => (x.kind !== 'details' && x.kind !== 'backup') || org.role === 'admin')} today={todo.today} link={taskLink} />
           </CardContent>
         </Card>
       )}

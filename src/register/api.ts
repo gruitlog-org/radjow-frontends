@@ -166,7 +166,7 @@ export interface FinishedTrace {
   materials: (TracedMaterial & { quantity: number; brewNo: number | null })[]
 }
 
-export type TaskKind = 'return' | 'declaration' | 'declaration_send' | 'brew_day' | 'material_short' | 'reading' | 'wort_missing' | 'best_before' | 'taken_back' | 'rate' | 'details'
+export type TaskKind = 'return' | 'declaration' | 'declaration_send' | 'brew_day' | 'material_short' | 'reading' | 'wort_missing' | 'best_before' | 'taken_back' | 'rate' | 'details' | 'backup'
 export interface Task {
   kind: TaskKind
   due: string | null

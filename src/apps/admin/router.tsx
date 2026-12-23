@@ -21,6 +21,7 @@ const HelpPage = lazy(() => import('./routes/help'))
 const UsersPage = lazy(() => import('./routes/users'))
 const SettingsLayout = lazy(() => import('./routes/settings/layout'))
 const BreweryPage = lazy(() => import('./routes/settings/brewery'))
+const BackupPage = lazy(() => import('./routes/settings/backup'))
 const PreferencesPage = lazy(() => import('./routes/settings/preferences'))
 
 const rootRoute = createRootRoute({ component: AppLayout, notFoundComponent: () => <Navigate to="/" /> })
@@ -44,6 +45,7 @@ const usersRoute = createRoute({ getParentRoute: () => rootRoute, path: '/users'
 const settingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings', component: SettingsLayout })
 const settingsIndexRoute = createRoute({ getParentRoute: () => settingsRoute, path: '/', component: () => <Navigate to="/settings/brewery" /> })
 const breweryRoute = createRoute({ getParentRoute: () => settingsRoute, path: '/brewery', component: BreweryPage })
+const backupRoute = createRoute({ getParentRoute: () => settingsRoute, path: '/backup', component: BackupPage })
 const preferencesRoute = createRoute({ getParentRoute: () => settingsRoute, path: '/preferences', component: PreferencesPage })
 
 const routeTree = rootRoute.addChildren([
@@ -64,7 +66,7 @@ const routeTree = rootRoute.addChildren([
   registersRoute,
   helpRoute,
   usersRoute,
-  settingsRoute.addChildren([settingsIndexRoute, breweryRoute, preferencesRoute]),
+  settingsRoute.addChildren([settingsIndexRoute, breweryRoute, backupRoute, preferencesRoute]),
 ])
 
 // Built, the console is at radjow-bff's /console; `npm run dev` serves this

@@ -30,6 +30,7 @@ const nl: Texts = {
     taken_back: { title: (a) => `Regelen met de douane: aangifte ${a.reference}`, why: 'Er is iets teruggedraaid dat al aangegeven was. De aangifte zelf verandert niet.' },
     rate: { title: (a) => `Accijnstarief voor ${a.year} bevestigen`, why: 'Kleine zelfstandige brouwerijen betalen minder. Zonder bevestiging kan je geen aangifte als ingediend aanduiden.' },
     details: { title: () => 'Gegevens van de brouwerij aanvullen', why: 'Het adres en de nummers van je vergunning staan bovenaan de officiële documenten.' },
+    backup: { title: () => 'Een back-up maken', why: 'Eén keer per maand. Bewaar het bestand op een andere plaats dan deze computer.' },
   },
 }
 const fr: Texts = {
@@ -50,6 +51,7 @@ const fr: Texts = {
     taken_back: { title: (a) => `À régler avec la douane : déclaration ${a.reference}`, why: 'Un enregistrement déjà déclaré a été annulé. La déclaration elle-même ne change pas.' },
     rate: { title: (a) => `Confirmer le taux d’accise pour ${a.year}`, why: 'Les petites brasseries indépendantes paient moins. Sans confirmation, vous ne pouvez pas indiquer une déclaration comme introduite.' },
     details: { title: () => 'Compléter les données de la brasserie', why: 'L’adresse et les numéros de votre autorisation figurent en tête des documents officiels.' },
+    backup: { title: () => 'Faire une sauvegarde', why: 'Une fois par mois. Conservez le fichier ailleurs que sur cet ordinateur.' },
   },
 }
 const en: Texts = {
@@ -70,6 +72,7 @@ const en: Texts = {
     taken_back: { title: (a) => `Settle with customs: return ${a.reference}`, why: 'Something already declared was taken back. The return itself does not change.' },
     rate: { title: (a) => `Confirm the excise rate for ${a.year}`, why: 'Small independent breweries pay less. Without it you can’t mark a return as filed.' },
     details: { title: () => 'Complete the brewery’s details', why: 'The address and the numbers of your authorisation are at the top of the official documents.' },
+    backup: { title: () => 'Make a backup', why: 'Once a month. Keep the file somewhere other than this computer.' },
   },
 }
 export const TASK_MESSAGES: Messages<Texts> = { nl, fr, en }

@@ -5,6 +5,7 @@ import { ADMIN_MESSAGES } from '../../messages'
 
 const SETTINGS_NAV = [
   { key: 'brewery', to: '/settings/brewery' },
+  { key: 'backup', to: '/settings/backup' },
   { key: 'preferences', to: '/settings/preferences' },
 ] as const
 
