@@ -30,7 +30,7 @@ const en: ApiErrorMessages = {
   reversal_is_final: 'Something taken back can’t be taken back again. Record it anew.',
   brew_in_use: 'This brew can’t be cancelled: materials are recorded on it',
   brew_cancelled: 'This brew is cancelled',
-  different_beers: 'These brews are not of the same beer',
+  different_beers: 'These brews are of different beers. Choose which beer it is now.',
   shipment_incomplete: 'A shipment under suspension needs a customer and an e-AD number',
   restore_not_empty: 'A backup can only be restored into an empty brewery, and this one already has something in it',
   restore_already_here: 'This backup is already in another brewery on this installation',

@@ -2,7 +2,7 @@ import type { Messages } from '@/shared/i18n'
 
 const nl = {
   title: 'Importeren uit Excel',
-  text: 'Vul je lijsten, recepten en voorraad grondstoffen in één Excel-bestand in, in plaats van alles één voor één in te geven.',
+  text: 'Vul je lijsten, recepten en voorraad in één Excel-bestand in, in plaats van alles één voor één in te geven.',
   textReal: 'Vul je lijsten en recepten in één Excel-bestand aan, in plaats van alles één voor één in te geven.',
   steps: ['Download het bestand. Wat je al in gruitlog hebt, staat er al in.', 'Vul het aan in Excel, LibreOffice, Numbers of Google Spreadsheets, en bewaar het als .xlsx.', 'Kies het hier. Je ziet eerst wat erin gaat.'],
   download: 'Bestand downloaden',
@@ -24,7 +24,7 @@ const nl = {
 type Texts = typeof nl
 const fr: Texts = {
   title: 'Importer depuis Excel',
-  text: 'Remplissez vos listes, vos recettes et votre stock de matières premières dans un seul fichier Excel, au lieu de tout encoder un par un.',
+  text: 'Remplissez vos listes, vos recettes et votre stock dans un seul fichier Excel, au lieu de tout encoder un par un.',
   textReal: 'Complétez vos listes et vos recettes dans un seul fichier Excel, au lieu de tout encoder un par un.',
   steps: ['Téléchargez le fichier. Ce que vous avez déjà dans gruitlog s’y trouve.', 'Complétez-le dans Excel, LibreOffice, Numbers ou Google Sheets, et enregistrez-le au format .xlsx.', 'Choisissez-le ici. Vous voyez d’abord ce qui sera ajouté.'],
   download: 'Télécharger le fichier',
@@ -45,7 +45,7 @@ const fr: Texts = {
 }
 const en: Texts = {
   title: 'Import from Excel',
-  text: 'Fill in your lists, recipes and stock of materials in one Excel file, instead of entering everything one by one.',
+  text: 'Fill in your lists, recipes and stock in one Excel file, instead of entering everything one by one.',
   textReal: 'Add to your lists and recipes in one Excel file, instead of entering everything one by one.',
   steps: ['Download the file. What you have in gruitlog already is in it.', 'Complete it in Excel, LibreOffice, Numbers or Google Sheets, and save it as .xlsx.', 'Choose it here. You first see what goes in.'],
   download: 'Download the file',

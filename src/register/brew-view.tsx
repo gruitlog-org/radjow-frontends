@@ -141,7 +141,8 @@ export function BrewView({ brewId, lotLink }: { brewId: string; lotLink?: (id: s
           <ul className="divide-y text-sm">
             {brew.lots.map((l) => (
               <li key={l.id} className="py-2">
-                {lotLink ? lotLink(l.id, l.lotNo) : l.lotNo} · {l.format} · {formatDay(l.packagedOn, locale)} · {formatVolume(l.volumeMl, locale)}
+                {lotLink ? lotLink(l.id, l.lotNo) : l.lotNo}
+                {l.beer !== brew.beer && ` · ${l.beer}`} · {l.format} · {formatDay(l.packagedOn, locale)} · {formatVolume(l.volumeMl, locale)}
               </li>
             ))}
           </ul>

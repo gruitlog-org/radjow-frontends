@@ -34,8 +34,8 @@ export default function ImportPage() {
   if (!mayRecord) return <p className="text-sm text-muted-foreground">{a.brewery.readOnly}</p>
 
   async function present(): Promise<Present> {
-    const [partners, materials, formats, vessels, beers, lots] = await Promise.all([api.list('partners'), api.list('materials'), api.list('formats'), api.list('vessels'), api.beers(), api.materialLots(true)])
-    return { partners, materials, formats, vessels, beers, lots }
+    const [partners, materials, formats, vessels, beers, lots, beerLots] = await Promise.all([api.list('partners'), api.list('materials'), api.list('formats'), api.list('vessels'), api.beers(), api.materialLots(true), api.lots(true)])
+    return { partners, materials, formats, vessels, beers, lots, beerLots }
   }
   async function run(work: () => Promise<void>) {
     setBusy(true)

@@ -16,7 +16,7 @@ export function PlanBrewForm({ onDone }: { onDone: (notice: string, brewId: stri
   const { data: beers } = useLoaded((a) => a.beers())
   const [recipeId, setRecipeId] = useState('')
   const [mashAt, setMashAt] = useState(() => toLocalInput(new Date().toISOString()))
-  const open = beers?.filter((b) => !b.archived)
+  const open = beers?.flatMap((b) => (b.archived || !b.recipe ? [] : [{ value: b.recipe.id, label: `${b.name} (v${b.recipe.version})` }]))
   if (open && !open.length) return <p>{m.noBeers}</p>
   return (
     <RecordForm
@@ -24,7 +24,7 @@ export function PlanBrewForm({ onDone }: { onDone: (notice: string, brewId: stri
       onDone={() => {}}
       onSubmit={async () => onDone(m.recorded, (await api.planBrew({ recipeId, mashAt: fromLocalInput(mashAt)! })).id)}
     >
-      <SelectField label={m.beer} value={recipeId} onChange={setRecipeId} required options={(open ?? []).map((b) => ({ value: b.recipe.id, label: `${b.name} (v${b.recipe.version})` }))} />
+      <SelectField label={m.beer} value={recipeId} onChange={setRecipeId} required options={open ?? []} />
       <TextField type="datetime-local" label={m.mashAt} value={mashAt} onChange={setMashAt} required />
     </RecordForm>
   )

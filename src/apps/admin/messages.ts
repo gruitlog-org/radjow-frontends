@@ -42,6 +42,7 @@ const nl = {
   lotsEmpty: 'Er is geen bier in voorraad.',
 
   recipesSubtitle: 'Een aanpassing maakt een nieuwe versie. Brouwsels houden de versie waarmee ze gemaakt zijn.',
+  noRecipe: 'Zonder eigen recept: gemaakt van een ander bier, of van voor gruitlog.',
   recipesEmpty: 'Er zijn nog geen recepten.',
   recipesNeedMaterials: 'Zet eerst je grondstoffen in de lijsten.',
   newBeer: 'Nieuw bier',
@@ -164,6 +165,7 @@ const fr: typeof nl = {
   lotsEmpty: 'Il n’y a pas de bière en stock.',
 
   recipesSubtitle: 'Une modification crée une nouvelle version. Les brassins gardent celle avec laquelle ils ont été faits.',
+  noRecipe: 'Sans recette propre : faite à partir d’une autre bière, ou d’avant gruitlog.',
   recipesEmpty: 'Il n’y a pas encore de recettes.',
   recipesNeedMaterials: 'Mettez d’abord vos matières premières dans les listes.',
   newBeer: 'Nouvelle bière',
@@ -286,6 +288,7 @@ const en: typeof nl = {
   lotsEmpty: 'There is no beer in stock.',
 
   recipesSubtitle: 'A change makes a new version. Brews keep the version they were made with.',
+  noRecipe: 'No recipe of its own: made from another beer, or from before gruitlog.',
   recipesEmpty: 'There are no recipes yet.',
   recipesNeedMaterials: 'Put your materials in the lists first.',
   newBeer: 'New beer',

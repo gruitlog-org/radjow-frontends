@@ -67,6 +67,9 @@ const nl = {
   value: 'Waarde',
   packagedLots: 'Afgevulde partijen',
   noBrews: 'Er zijn nog geen brouwsels.',
+  packagedAs: 'Bier op het etiket',
+  packagedAsHint: 'Kies een ander bier als het bijvoorbeeld op vat gerijpt of gemengd is.',
+  newBeerName: 'Nieuw bier zonder recept',
   noBeers: 'Maak eerst een recept in de console.',
   noStock: 'Er is niets in voorraad.',
 
@@ -168,6 +171,9 @@ const fr: RegisterMessages = {
   value: 'Valeur',
   packagedLots: 'Lots conditionnés',
   noBrews: 'Il n’y a pas encore de brassins.',
+  packagedAs: 'Bière sur l’étiquette',
+  packagedAsHint: 'Choisissez une autre bière si elle a par exemple vieilli en fût ou été assemblée.',
+  newBeerName: 'Nouvelle bière sans recette',
   noBeers: 'Créez d’abord une recette dans la console.',
   noStock: 'Il n’y a rien en stock.',
 
@@ -268,6 +274,9 @@ const en: RegisterMessages = {
   value: 'Value',
   packagedLots: 'Packaged lots',
   noBrews: 'There are no brews yet.',
+  packagedAs: 'Beer on the label',
+  packagedAsHint: 'Choose another beer when it was barrel-aged or blended, for example.',
+  newBeerName: 'New beer without a recipe',
   noBeers: 'Make a recipe in the console first.',
   noStock: 'There is nothing in stock.',
 

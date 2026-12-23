@@ -3,7 +3,7 @@ import { TEMPLATE_TEXTS } from './template-texts'
 import { makeTemplate, readTemplate, SHEETS, type Present } from './template'
 import { readXlsx, writeXlsx, type CellValue, type WriteColumn } from './xlsx'
 
-const NONE: Present = { partners: [], materials: [], formats: [], vessels: [], beers: [], lots: [] }
+const NONE: Present = { partners: [], materials: [], formats: [], vessels: [], beers: [], lots: [], beerLots: [] }
 const HAVE: Present = {
   partners: [{ id: 'p', name: 'Mouterij "Het Graan" & Zn', isSupplier: true, isCustomer: false, address: null, contact: '0470', exciseNo: null, archived: false }],
   materials: [{ id: 'm', name: 'Pilsmout', kind: 'malt', unit: 'g', archived: false }, { id: 'k', name: 'Kroonkurk', kind: 'packaging', unit: 'piece', archived: false }],
@@ -11,6 +11,7 @@ const HAVE: Present = {
   vessels: [{ id: 'v', number: '01', kind: 'fermenter', capacityMl: 1_000_000, room: null, archived: false }],
   beers: [{ id: 'b', name: 'Blond', archived: false, recipe: { id: 'r', version: 1, targetPlatoC: 1450, wortYieldBp: null, lines: [{ materialId: 'm', gPerHl: 22000 }] } }],
   lots: [{ id: 'l', materialId: 'm', material: 'Pilsmout', kind: 'malt', unit: 'g', supplier: 'Mouterij "Het Graan" & Zn', supplierLot: 'L1', bestBefore: null, receivedOn: '2026-12-01', quantity: 0 }],
+  beerLots: [{ id: 'x', lotNo: 'B1', beerId: 'b', beer: 'Blond', format: 'Fles 33 cl', unitMl: 330, levy: 'single_use', platoC: 1400, abvC: 600, packagedOn: '2026-01-01', bestBefore: null, suspended: 0, paid: 0 }],
 }
 // A template someone typed these rows in.
 function filled(rows: Partial<Record<(typeof SHEETS)[number], CellValue[][]>>, locale: 'nl' | 'fr' | 'en' = 'nl') {
@@ -84,8 +85,8 @@ describe('filled in by hand', () => {
     expect(await told({ formats: [['A', '1.250', 'Eenmalig'], ['B', 0, 'Eenmalig'], ['C', 'veel', null]] })).toHaveLength(4)
     expect(await told({ recipes: [[null, null, 'Pilsmout', 1], ['X', null, 'Goud', 1], [null, 12, 'Kroonkurk', 1], [null, null, 'Pilsmout', 1.5]] }, HAVE)).toEqual([
       'recipes 2: Bier ontbreekt',
-      'recipes 3: Graden Plato ontbreekt',
       'recipes 3: Goud staat niet bij de grondstoffen',
+      'recipes 3: Graden Plato ontbreekt',
       'recipes 4: Kroonkurk telt in stuks en kan niet in een recept',
       'recipes 5: Gram per hl bier is geen geldig getal',
     ])
@@ -103,6 +104,26 @@ describe('filled in by hand', () => {
     const stock = [['Pilsmout', 'Mouterij "Het Graan" & Zn', 'L1', 5, 'kg'], ['Pilsmout', 'Mouterij "Het Graan" & Zn', 'L2', 5, 'kg']]
     expect((await read({ stock }, HAVE)).found).toEqual([{ sheet: 'stock', fresh: 1, there: 1 }])
     expect((await read({ stock }, HAVE, false)).body.stock).toEqual([])
+  })
+
+  it('beer that is there, also without a recipe', async () => {
+    const f = await read(
+      {
+        recipes: [['Oud Bruin'], ['Tripel', 17, 'Pilsmout', 30000]],
+        beerStock: [['oud bruin', 'Fles 33 cl', 'OB1', 480, null, 13, '6,5', '5/1/2026'], ['Blond', 'Fles 33 cl', 'B1', null, 24, 14, 6, '1/1/2026', '1/1/2028']],
+      },
+      HAVE
+    )
+    expect(f.problems).toEqual([])
+    expect(f.found).toEqual([{ sheet: 'recipes', fresh: 2, there: 0 }, { sheet: 'beerStock', fresh: 1, there: 1 }])
+    expect(f.body.recipes).toEqual([{ name: 'Oud Bruin' }, { name: 'Tripel', targetPlatoC: 1700, lines: [{ material: 'Pilsmout', gPerHl: 30000 }] }])
+    expect((f.body.beerStock as unknown[])[0]).toEqual({ beer: 'oud bruin', format: 'Fles 33 cl', lotNo: 'OB1', suspended: 480, paid: 0, platoC: 1300, abvC: 650, packagedOn: '2026-01-05', bestBefore: null })
+    expect(await told({ beerStock: [['Niets', 'Kan', 'X', null, 0, 14, 6, '1/1/2099']] }, HAVE)).toEqual([
+      'beerStock 2: Niets staat niet bij de recepten. Heeft het geen recept, zet daar dan enkel de naam',
+      'beerStock 2: Kan staat niet bij de verpakkingen',
+      'beerStock 2: Vul een aantal in, onder schorsing of accijns betaald',
+      'beerStock 2: Afgevuld op ligt in de toekomst',
+    ])
   })
 
   it('more than fits', async () => {

@@ -30,7 +30,7 @@ const fr: ApiErrorMessages = {
   reversal_is_final: 'Une annulation ne peut pas être annulée. Enregistrez à nouveau.',
   brew_in_use: 'Ce brassin ne peut pas être annulé : des matières premières y sont enregistrées',
   brew_cancelled: 'Ce brassin est annulé',
-  different_beers: 'Ces brassins ne sont pas de la même bière',
+  different_beers: 'Ces brassins sont de bières différentes. Choisissez quelle bière cela devient.',
   shipment_incomplete: 'Une livraison en suspension nécessite un client et un numéro d’e-DA',
   restore_not_empty: 'Une sauvegarde ne se restaure que dans une brasserie vide, et celle-ci contient déjà des données',
   restore_already_here: 'Cette sauvegarde se trouve déjà dans une autre brasserie de cette installation',

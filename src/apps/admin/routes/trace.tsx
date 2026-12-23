@@ -170,7 +170,7 @@ function FinishedTrace({ id }: { id: string }) {
               <Link to="/brews/$id" params={{ id: b.id }} className="underline underline-offset-4">
                 {r.brewNo(b.number)}
               </Link>{' '}
-              · {formatDay(b.mashAt.slice(0, 10), locale)} · {formatVolume(b.volumeMl, locale)}
+              · {b.beer} · {formatDay(b.mashAt.slice(0, 10), locale)} · {formatVolume(b.volumeMl, locale)}
             </li>
           ))}
           {data.materials.map((l) => (

@@ -1,9 +1,9 @@
 // The Excel template: a brewery's lists, recipes and stock in one file, to
 // fill in and import (radjow-backend src/register/import.ts). It comes with
 // what is there already, so one file starts a brewery and adds to it later.
-import { LEVIES, MATERIAL_KINDS, VESSEL_KINDS, type Beer, type Format, type Material, type MaterialLot, type Partner, type Vessel } from '@/register/api'
+import { LEVIES, MATERIAL_KINDS, VESSEL_KINDS, type Beer, type FinishedLot, type Format, type Material, type MaterialLot, type Partner, type Vessel } from '@/register/api'
 import { REGISTER_MESSAGES } from '@/register/messages'
-import { parseScaled, type Unit } from '@/register/numbers'
+import { parseScaled, today, type Unit } from '@/register/numbers'
 import { LOCALES, type Locale } from '@/shared/i18n'
 import { TEMPLATE_TEXTS, type TemplateTexts } from './template-texts'
 import { readXlsx, writeXlsx, type CellValue, type WriteColumn, type WriteSheet } from './xlsx'
@@ -15,9 +15,11 @@ export interface Present {
   vessels: Vessel[]
   beers: Beer[]
   lots: MaterialLot[]
+  beerLots: FinishedLot[]
 }
-export const SHEETS = ['partners', 'materials', 'formats', 'vessels', 'recipes', 'stock'] as const
+export const SHEETS = ['partners', 'materials', 'formats', 'vessels', 'recipes', 'stock', 'beerStock'] as const
 export type SheetId = (typeof SHEETS)[number]
+const STOCK: SheetId[] = ['stock', 'beerStock']
 const UNITS = ['kg', 'g', 'piece'] as const
 type StockUnit = (typeof UNITS)[number]
 
@@ -73,6 +75,17 @@ const COLUMNS: Record<SheetId, Column[]> = {
     { key: 'unit', type: 'choice', width: 11, required: true, options: UNITS, words: (l) => TEMPLATE_TEXTS[l].units },
     { key: 'bestBefore', type: 'date', width: 15 },
   ],
+  beerStock: [
+    { key: 'beer', type: 'text', width: 28, required: true, from: 'recipes' },
+    { key: 'format', type: 'text', width: 24, required: true, from: 'formats' },
+    { key: 'lotNo', type: 'text', width: 20, required: true },
+    { key: 'suspended', type: 'number', width: 26, decimals: 0, range: [0, MAX_QUANTITY] },
+    { key: 'paid', type: 'number', width: 26, decimals: 0, range: [0, MAX_QUANTITY] },
+    { key: 'platoC', type: 'number', width: 15, required: true, decimals: 2, range: [1, 4000] },
+    { key: 'abvC', type: 'number', width: 17, required: true, decimals: 2, range: [0, 3000] },
+    { key: 'packagedOn', type: 'date', width: 15, required: true },
+    { key: 'bestBefore', type: 'date', width: 15 },
+  ],
 }
 const headersOf = (t: TemplateTexts, sheet: SheetId) => t.headers[sheet] as Record<string, string>
 
@@ -88,10 +101,11 @@ export function makeTemplate(present: Present, locale: Locale, withStock: boolea
     materials: kept(present.materials).map((m) => [m.name, word('materials', 'kind', m.kind)]),
     formats: kept(present.formats).map((f) => [f.name, f.unitMl / 1000, word('formats', 'levy', f.levy)]),
     vessels: kept(present.vessels).map((v) => [v.number, word('vessels', 'kind', v.kind), v.capacityMl / 1000, v.room]),
-    recipes: kept(present.beers).flatMap((b) => b.recipe.lines.map((l, i) => [i ? null : b.name, i ? null : b.recipe.targetPlatoC / 100, nameOf.get(l.materialId) ?? null, l.gPerHl])),
+    recipes: kept(present.beers).flatMap((b): CellValue[][] => b.recipe?.lines.map((l, i) => [i ? null : b.name, i ? null : b.recipe!.targetPlatoC / 100, nameOf.get(l.materialId) ?? null, l.gPerHl]) ?? [[b.name, null, null, null]]),
     stock: [],
+    beerStock: [],
   }
-  const sheets = SHEETS.filter((s) => withStock || s !== 'stock').map((sheet): WriteSheet => {
+  const sheets = SHEETS.filter((s) => withStock || !STOCK.includes(s)).map((sheet): WriteSheet => {
     const columns = COLUMNS[sheet].map((c): WriteColumn => ({
       header: headersOf(t, sheet)[c.key],
       width: c.width,
@@ -244,6 +258,8 @@ export async function readTemplate(file: Uint8Array, present: Present, locale: L
   // --- Recipes: a row per material, the beer on its first one.
   interface Recipe {
     name: string
+    // Of its first row, to say there that a recipe needs it.
+    at: number | null
     targetPlatoC: unknown
     lines: { material: string; gPerHl: number }[]
   }
@@ -254,12 +270,13 @@ export async function readTemplate(file: Uint8Array, present: Present, locale: L
     if (typeof name === 'string') {
       current = recipes.get(nameKey(name)) ?? null
       if (!current) {
-        current = { name, targetPlatoC, lines: [] }
+        current = { name, at: row.blank.has('targetPlatoC') ? row.at : null, targetPlatoC, lines: [] }
         recipes.set(nameKey(name), current)
-        if (row.blank.has('targetPlatoC')) say('recipes', row.at, t.problems.required(t.headers.recipes.targetPlatoC))
       }
     } else if (!current) say('recipes', row.at, t.problems.required(t.headers.recipes.name))
     if (current && typeof targetPlatoC === 'number' && typeof current.targetPlatoC === 'number' && targetPlatoC !== current.targetPlatoC) say('recipes', row.at, t.problems.plato)
+    // Only a name: a beer without a recipe of its own.
+    if (typeof name === 'string' && row.blank.size === 3) continue
     if (!complete('recipes', row, ['name', 'targetPlatoC']) || !current) continue
     const unit = names.materials.get(nameKey(material as string))
     if (!unit) say('recipes', row.at, t.problems.unknownMaterial(material as string))
@@ -267,11 +284,13 @@ export async function readTemplate(file: Uint8Array, present: Present, locale: L
     current.lines.push({ material: material as string, gPerHl: gPerHl as number })
   }
   const beers = new Set(present.beers.map((b) => nameKey(b.name)))
-  body.recipes = [...recipes.values()] as unknown as Record<string, unknown>[]
+  for (const r of recipes.values()) if (r.at !== null && r.lines.length) say('recipes', r.at, t.problems.required(t.headers.recipes.targetPlatoC))
+  body.recipes = [...recipes.values()].map(({ name, targetPlatoC, lines }) => (lines.length ? { name, targetPlatoC, lines } : { name }))
   count('recipes', recipes.size, [...recipes.keys()].filter((k) => beers.has(k)).length)
 
   // --- What is there now.
   body.stock = []
+  body.beerStock = []
   if (withStock) {
     const lotKey = (material: string, supplier: string, lot: string | null) => JSON.stringify([nameKey(material), nameKey(supplier), lot])
     const have = new Set(present.lots.map((l) => lotKey(l.material, l.supplier, l.supplierLot)))
@@ -296,6 +315,25 @@ export async function readTemplate(file: Uint8Array, present: Present, locale: L
       body.stock.push({ material, supplier, supplierLot: lot, lotUnknown: lot === null, quantity: amount, bestBefore })
     }
     count('stock', body.stock.length, there)
+
+    const bottled = new Set(present.beerLots.map((l) => JSON.stringify([l.lotNo, nameKey(l.format)])))
+    const twice = new Set<string>()
+    there = 0
+    for (const row of rowsOf('beerStock')) {
+      if (!complete('beerStock', row)) continue
+      const { beer, format, lotNo, suspended, paid, packagedOn } = row.values as { beer: string; format: string; lotNo: string; suspended: number | null; paid: number | null; packagedOn: string }
+      if (!beers.has(nameKey(beer)) && !recipes.has(nameKey(beer))) say('beerStock', row.at, t.problems.unknownBeer(beer))
+      if (!names.formats.has(nameKey(format))) say('beerStock', row.at, t.problems.unknownFormat(format))
+      if (!suspended && !paid) say('beerStock', row.at, t.problems.noUnits)
+      if (lotNo.length > 60) say('beerStock', row.at, t.problems.long(t.headers.beerStock.lotNo))
+      if (packagedOn > today()) say('beerStock', row.at, t.problems.future(t.headers.beerStock.packagedOn))
+      const key = JSON.stringify([lotNo, nameKey(format)])
+      if (twice.has(key)) say('beerStock', row.at, t.problems.twice(`${lotNo}, ${format}`))
+      twice.add(key)
+      if (bottled.has(key)) there++
+      body.beerStock.push({ ...row.values, suspended: suspended ?? 0, paid: paid ?? 0 })
+    }
+    count('beerStock', body.beerStock.length, there)
   }
   // As someone goes through the file.
   problems.sort((a, b) => SHEETS.indexOf(a.sheet) - SHEETS.indexOf(b.sheet) || (a.row ?? 0) - (b.row ?? 0))

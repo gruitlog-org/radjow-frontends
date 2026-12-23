@@ -30,7 +30,7 @@ const nl = {
   reversal_is_final: 'Een teruggedraaide boeking kan je niet nog eens terugdraaien. Boek ze opnieuw.',
   brew_in_use: 'Dit brouwsel kan niet geannuleerd worden: er zijn grondstoffen op geboekt',
   brew_cancelled: 'Dit brouwsel is geannuleerd',
-  different_beers: 'Deze brouwsels zijn niet van hetzelfde bier',
+  different_beers: 'Deze brouwsels zijn van verschillende bieren. Kies welk bier het nu is.',
   shipment_incomplete: 'Een levering onder schorsing heeft een klant en een e-AD-nummer nodig',
   restore_not_empty: 'Een back-up terugzetten kan alleen in een lege brouwerij, en hier staat al iets in',
   restore_already_here: 'Deze back-up staat al in een andere brouwerij op deze installatie',

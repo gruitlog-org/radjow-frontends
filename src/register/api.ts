@@ -51,7 +51,8 @@ export interface RecipeLine {
 }
 export interface Beer extends Row {
   name: string
-  recipe: { id: string; version: number; targetPlatoC: number; wortYieldBp: number | null; lines: RecipeLine[] }
+  // Null: made from another beer, or from before gruitlog.
+  recipe: { id: string; version: number; targetPlatoC: number; wortYieldBp: number | null; lines: RecipeLine[] } | null
 }
 
 export interface MaterialLot {
@@ -108,7 +109,7 @@ export interface BrewDetail extends Brew {
   recipe: (RecipeLine & { material: string })[]
   used: { id: string; on: string; quantity: number; by: string; lotId: string; supplierLot: string | null; materialId: string; material: string; unit: Unit; supplier: string }[]
   readings: { id: string; takenAt: string; kind: ReadingKind; value: number | null; note: string | null; by: string }[]
-  lots: { id: string; lotNo: string; format: string; packagedOn: string; volumeMl: number }[]
+  lots: { id: string; lotNo: string; beer: string; format: string; packagedOn: string; volumeMl: number }[]
 }
 
 export interface FinishedLot {
@@ -162,7 +163,7 @@ export interface MaterialTrace {
 }
 export interface FinishedTrace {
   lot: TracedLot
-  brews: { id: string; number: number; mashAt: string; volumeMl: number }[]
+  brews: { id: string; number: number; beer: string; mashAt: string; volumeMl: number }[]
   materials: (TracedMaterial & { quantity: number; brewNo: number | null })[]
 }
 

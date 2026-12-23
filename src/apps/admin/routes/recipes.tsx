@@ -47,10 +47,12 @@ export default function RecipesPage() {
           <Card key={beer.id} className={beer.archived ? 'opacity-60' : ''}>
             <CardHeader>
               <CardTitle>
-                {beer.name} <span className="font-normal text-muted-foreground">v{beer.recipe.version}</span>
+                {beer.name} {beer.recipe && <span className="font-normal text-muted-foreground">v{beer.recipe.version}</span>}
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4">
+              {!beer.recipe && <p className="text-sm text-muted-foreground">{m.noRecipe}</p>}
+              {beer.recipe && (<>
               <p className="text-sm">
                 {m.targetPlato}: {formatScaled(beer.recipe.targetPlatoC, 2, locale)} °P
                 {beer.recipe.wortYieldBp !== null && ` · ${m.wortYield}: ${formatScaled(beer.recipe.wortYieldBp, 2, locale)}`}
@@ -63,6 +65,7 @@ export default function RecipesPage() {
                   </li>
                 ))}
               </ul>
+              </>)}
               {mayRecord && (
                 <div className="flex gap-2">
                   <ActionButton label={r.change} variant="outline" onDone={done}>
@@ -97,10 +100,10 @@ function RecipeForm({ beer, materials, onDone }: { beer?: Beer; materials: Mater
   const r = useMessages(REGISTER_MESSAGES)
   const { api } = useRegister()
   const [name, setName] = useState(beer?.name ?? '')
-  const [plato, setPlato] = useState(toField(beer?.recipe.targetPlatoC ?? null, 2))
-  const [wortYield, setWortYield] = useState(toField(beer?.recipe.wortYieldBp ?? null, 2))
+  const [plato, setPlato] = useState(toField(beer?.recipe?.targetPlatoC ?? null, 2))
+  const [wortYield, setWortYield] = useState(toField(beer?.recipe?.wortYieldBp ?? null, 2))
   const [lines, setLines] = useState<Line[]>(
-    () => beer?.recipe.lines.map((l) => ({ materialId: l.materialId, amount: l.gPerHl < 1000 ? { text: String(l.gPerHl), scale: 'g' } : { text: toField(l.gPerHl, 3), scale: 'kg' } })) ?? [{ materialId: '', amount: emptyAmount() }]
+    () => beer?.recipe?.lines.map((l) => ({ materialId: l.materialId, amount: l.gPerHl < 1000 ? { text: String(l.gPerHl), scale: 'g' } : { text: toField(l.gPerHl, 3), scale: 'kg' } })) ?? [{ materialId: '', amount: emptyAmount() }]
   )
   const change = (i: number, patch: Partial<Line>) => setLines((all) => all.map((l, j) => (j === i ? { ...l, ...patch } : l)))
   return (
@@ -112,7 +115,7 @@ function RecipeForm({ beer, materials, onDone }: { beer?: Beer; materials: Mater
         return beer ? api.changeBeer(beer.id, recipe) : api.addBeer(recipe)
       }}
     >
-      {beer && <p className="text-sm text-muted-foreground">{m.newVersionHint}</p>}
+      {beer?.recipe && <p className="text-sm text-muted-foreground">{m.newVersionHint}</p>}
       <TextField label={r.name} value={name} onChange={setName} required />
       <div className="grid grid-cols-2 gap-3">
         <NumberField label={m.targetPlato} value={plato} onChange={setPlato} required />

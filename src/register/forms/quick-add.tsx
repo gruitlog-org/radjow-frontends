@@ -6,8 +6,10 @@ import { SelectField, TextField } from '../fields'
 import { REGISTER_MESSAGES } from '../messages'
 import { useRegister } from '../use-register'
 
-// A partner or material that isn't there yet, added without leaving the form.
-export function QuickAdd<L extends 'partners' | 'materials'>({ list, label, preset, onAdded, onCancel }: { list: L; label: string; preset?: Partial<Lists[L]>; onAdded: (row: Lists[L]) => void; onCancel: () => void }) {
+type Added = Pick<Lists, 'partners' | 'materials'> & { beers: { id: string } }
+
+// A partner, material or beer (without a recipe) that isn't there yet, added without leaving the form.
+export function QuickAdd<L extends 'partners' | 'materials' | 'beers'>({ list, label, preset, onAdded, onCancel }: { list: L; label: string; preset?: Partial<Added[L]>; onAdded: (row: Added[L]) => void; onCancel: () => void }) {
   const m = useMessages(REGISTER_MESSAGES)
   const { api } = useRegister()
   const [name, setName] = useState('')
@@ -17,7 +19,8 @@ export function QuickAdd<L extends 'partners' | 'materials'>({ list, label, pres
   async function add() {
     setError(null)
     try {
-      onAdded(await api.add(list, { ...preset, name, ...(list === 'materials' ? { kind, unit: kind === 'packaging' ? 'piece' : 'g' } : {}) } as Partial<Lists[L]>))
+      const row = list === 'beers' ? await api.addBeer({ name }) : await api.add(list, { ...preset, name, ...(list === 'materials' ? { kind, unit: kind === 'packaging' ? 'piece' : 'g' } : {}) })
+      onAdded(row as Added[L])
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     }

@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLocale, useMessages } from '@/shared/i18n'
-import type { Brew, Duty, FinishedLot, Format, MaterialLot, Movement } from '../api'
+import type { Beer, Brew, Duty, FinishedLot, Format, MaterialLot, Movement } from '../api'
 import { AmountField, NumberField, RecordForm, SelectField, TextField, type Amount } from '../fields'
 import { REGISTER_MESSAGES } from '../messages'
 import { formatDay, formatScaled, today, type Unit } from '../numbers'
 import { emptyAmount, readAmount, readNumber } from '../read'
 import { useLoaded, useRegister } from '../use-register'
 import { PartnerField } from './partner-field'
+import { QuickAdd } from './quick-add'
 import { readUsedLines, UsedLines, type UsedLine } from './used-lines'
 
 type Done = (notice: string) => void
@@ -16,8 +17,8 @@ type Done = (notice: string) => void
 export function PackagingForm({ brewId, onDone }: { brewId?: string; onDone: Done }) {
   const m = useMessages(REGISTER_MESSAGES)
   const { data } = useLoaded(async (a) => {
-    const [brews, formats, lots, packaged] = await Promise.all([a.brews(), a.list('formats'), a.materialLots(), a.lots(true)])
-    return { brews: brews.filter((b) => b.status !== 'cancelled'), formats: formats.filter((f) => !f.archived), lots, packaged }
+    const [brews, formats, lots, packaged, beers] = await Promise.all([a.brews(), a.list('formats'), a.materialLots(), a.lots(true), a.beers()])
+    return { brews: brews.filter((b) => b.status !== 'cancelled'), formats: formats.filter((f) => !f.archived), lots, packaged, beers }
   })
   if (!data) return null
   if (!data.brews.length) return <p>{m.noBrews}</p>
@@ -32,7 +33,7 @@ export function proposeLotNo(brew: Brew | undefined, taken: string[]): string {
   return [base, ...[...'BCDEFGHIJKLMNOPQRSTUVWXYZ'].map((x) => `${base}-${x}`)].find((no) => !taken.includes(no)) ?? base
 }
 
-function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { brews: Brew[]; formats: Format[]; lots: MaterialLot[]; packaged: FinishedLot[]; brewId?: string; onDone: Done }) {
+function PackagingFields({ brews, formats, lots, packaged, beers, brewId, onDone }: { brews: Brew[]; formats: Format[]; lots: MaterialLot[]; packaged: FinishedLot[]; beers: Beer[]; brewId?: string; onDone: Done }) {
   const m = useMessages(REGISTER_MESSAGES)
   const { api } = useRegister()
   const taken = packaged.map((l) => l.lotNo)
@@ -41,7 +42,12 @@ function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { b
   const [form, setForm] = useState({ on: today(), formatId: formats.length === 1 ? formats[0].id : '', units: '', plato: '', abv: '', bestBefore: '' })
   const [used, setUsed] = useState<UsedLine[]>([])
   const set = (key: keyof typeof form) => (value: string) => setForm((f) => ({ ...f, [key]: value }))
-  const beerId = brews.find((b) => b.id === from[0].brewId)?.beerId
+  // The beer that was brewed, unless another is chosen; of a blend of
+  // different beers, someone has to say.
+  const brewed = [...new Set(from.flatMap((f) => brews.find((b) => b.id === f.brewId)?.beerId ?? []))]
+  const [chosen, setChosen] = useState('')
+  const beerId = chosen || (brewed.length === 1 ? brewed[0] : '')
+  const [added, setAdded] = useState<{ id: string; name: string } | null>(null)
   const label = (b: Brew) => ({ value: b.id, label: `${b.number} · ${b.beer}` })
 
   return (
@@ -58,6 +64,7 @@ function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { b
           platoC: readNumber(m.platoFinished, form.plato, 2),
           abvC: readNumber(m.abv, form.abv, 2),
           bestBefore: form.bestBefore || null,
+          beerId,
           brews: from.map((b) => ({ brewId: b.brewId, ...(from.length > 1 ? { volumeMl: readNumber(m.readings.volume, b.volume, 3) } : {}) })),
           lines: readUsedLines(m.quantity, used, lots),
         })
@@ -72,9 +79,10 @@ function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { b
             required
             onChange={(id) => {
               if (i === 0) setLotNo(proposeLotNo(brews.find((x) => x.id === id), taken))
+              setChosen('')
               setFrom((all) => all.map((x, j) => (j === i ? { ...x, brewId: id } : x)))
             }}
-            options={brews.filter((x) => i === 0 || x.beerId === beerId).map(label)}
+            options={brews.map(label)}
           />
           {from.length > 1 && <NumberField className="w-32" label={m.readings.volume} value={b.volume} required onChange={(volume) => setFrom((all) => all.map((x, j) => (j === i ? { ...x, volume } : x)))} />}
           {i > 0 && (
@@ -84,12 +92,13 @@ function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { b
           )}
         </div>
       ))}
-      {beerId && brews.filter((b) => b.beerId === beerId).length > from.length && (
+      {brewed.length > 0 && brews.length > from.length && (
         <Button type="button" variant="ghost" size="sm" className="justify-self-start" onClick={() => setFrom((all) => [...all, { brewId: '', volume: '' }])}>
           <Plus />
           {m.brew}
         </Button>
       )}
+      {brewed.length > 0 && <LabelledBeer value={beerId} beers={[...beers.filter((b) => !b.archived || brewed.includes(b.id)), ...(added ? [added] : [])]} onChange={setChosen} onAdded={setAdded} />}
       <div className="grid grid-cols-2 gap-3">
         <SelectField label={m.format} value={form.formatId} onChange={set('formatId')} required options={formats.map((f) => ({ value: f.id, label: f.name }))} />
         <NumberField label={m.unitCount} value={form.units} onChange={set('units')} required />
@@ -103,6 +112,35 @@ function PackagingFields({ brews, formats, lots, packaged, brewId, onDone }: { b
       <h3 className="text-sm font-medium">{m.addedAtPackaging}</h3>
       <UsedLines lots={lots} lines={used} onChange={setUsed} />
     </RecordForm>
+  )
+}
+
+// Barrel-aged, or blended: then it is another beer than was brewed.
+function LabelledBeer({ value, beers, onChange, onAdded }: { value: string; beers: { id: string; name: string }[]; onChange: (id: string) => void; onAdded: (beer: { id: string; name: string }) => void }) {
+  const m = useMessages(REGISTER_MESSAGES)
+  const { api } = useRegister()
+  const [adding, setAdding] = useState(false)
+  if (adding)
+    return (
+      <QuickAdd
+        list="beers"
+        label={m.newBeerName}
+        onCancel={() => setAdding(false)}
+        onAdded={async ({ id }) => {
+          onAdded((await api.beers()).find((b) => b.id === id)!)
+          onChange(id)
+          setAdding(false)
+        }}
+      />
+    )
+  return (
+    <div className="grid gap-1">
+      <SelectField label={m.packagedAs} hint={m.packagedAsHint} value={value} onChange={onChange} required options={beers.map((b) => ({ value: b.id, label: b.name }))} />
+      <Button type="button" variant="ghost" size="sm" className="justify-self-start" onClick={() => setAdding(true)}>
+        <Plus />
+        {m.newBeerName}
+      </Button>
+    </div>
   )
 }
 

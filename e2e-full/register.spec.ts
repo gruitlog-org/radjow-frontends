@@ -239,6 +239,28 @@ test('from a sack of malt to the café, and back', async ({ browser }) => {
     await expect(office.getByText('Bezig en gepland')).toBeVisible()
     await shot(office, 'overview')
   })
+  await test.step('the rest was aged in a barrel: another beer, from the same brew', async () => {
+    await nav('Partijen')
+    await office.getByRole('button', { name: 'Afvullen' }).click()
+    const brew = dialog.getByLabel('Brouwsel', { exact: true })
+    await pick(brew, names.beer)
+    await expect(dialog.getByLabel('Bier op het etiket').locator('option:checked')).toHaveText(names.beer)
+    await dialog.getByRole('button', { name: 'Nieuw bier zonder recept' }).click()
+    await dialog.getByRole('textbox', { name: 'Nieuw bier zonder recept' }).fill(`Eik ${run}`)
+    await dialog.getByRole('button', { name: 'Toevoegen', exact: true }).first().click()
+    await expect(dialog.getByLabel('Bier op het etiket').locator('option:checked')).toHaveText(`Eik ${run}`)
+    await pick(dialog.getByLabel('Verpakking', { exact: true }), names.format)
+    await dialog.getByLabel('Aantal stuks').fill('100')
+    await dialog.getByLabel('Lotnummer', { exact: true }).fill(`EIK-${run}`)
+    await dialog.getByLabel(/Graden Plato/).fill('15')
+    await dialog.getByLabel(/Alcohol/).fill('7,2')
+    await dialog.getByRole('button', { name: 'Afvullen' }).click()
+    await office.getByRole('link', { name: `EIK-${run}` }).click()
+    await expect(office.getByRole('heading', { name: `Eik ${run}` })).toBeVisible()
+    await office.getByRole('main').getByRole('link', { name: 'Traceren' }).click()
+    await expect(office.getByText(names.bag)).toBeVisible()
+  })
+
   // Once per database: there is no way back to practising after it.
   await test.step('practising: wiped, and then for real after a filed declaration', async () => {
     if (!(await office.getByTestId('practice-banner').isVisible())) return
