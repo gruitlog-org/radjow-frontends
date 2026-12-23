@@ -5,7 +5,7 @@ describe('the invitation', () => {
   const p = { brewery: 'De Proef', role: 'brewer', email: 'bram@brouwerij.test', url: 'https://radjow.example/console' } as const
 
   it('says where, as what, and with which address', () => {
-    expect(inviteText({ ...p, locale: 'nl' })).toBe('Je bent uitgenodigd bij De Proef op Radjow, als brouwer.\n\nMeld je aan met het e-mailadres bram@brouwerij.test:\nhttps://radjow.example/console')
+    expect(inviteText({ ...p, locale: 'nl' })).toBe('Je bent uitgenodigd bij De Proef op gruitlog, als brouwer.\n\nMeld je aan met het e-mailadres bram@brouwerij.test:\nhttps://radjow.example/console')
   })
 
   it('in the brewery’s language', () => {

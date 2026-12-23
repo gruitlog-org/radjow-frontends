@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 
-// All of Radjow for real: these screens, the bff, the backend and its
+// All of gruitlog for real: these screens, the bff, the backend and its
 // database, with the pretend sign-in. Start it first: `node dev.mjs` in the
 // radjow repo (not after `node dev.mjs login`). Every run records new things
 // in that local database.

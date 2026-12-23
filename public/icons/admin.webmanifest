@@ -1,6 +1,6 @@
 {
-  "name": "Radjow console",
-  "short_name": "Radjow console",
+  "name": "gruitlog console",
+  "short_name": "gruitlog console",
   "start_url": "/console",
   "id": "/console",
   "scope": "/",

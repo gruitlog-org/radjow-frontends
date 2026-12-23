@@ -8,7 +8,7 @@ test('a fresh installation asks for its brewery, then shows the empty console', 
   await page.getByRole('button', { name: 'Brouwerij aanmaken' }).click()
   await expect(page.getByRole('heading', { name: 'Overzicht' })).toBeVisible()
   await expect(page.getByTestId('getting-started')).toBeVisible()
-  await expect(page.getByText('Radjow 0.1.0')).toBeVisible()
+  await expect(page.getByText('gruitlog 0.1.0')).toBeVisible()
 })
 
 test('signed in without a brewery: told so, with a way out', async ({ page }) => {
@@ -55,7 +55,7 @@ test('invite, change a role, remove', async ({ page }) => {
     await page.getByRole('dialog').getByRole('button', { name: 'Iemand uitnodigen' }).click()
   }
   await invite('bram@brouwerij.test')
-  await expect(page.getByRole('textbox', { name: 'Stuur dit door' })).toHaveValue(/De Proef op Radjow, als brouwer[\s\S]*bram@brouwerij\.test[\s\S]*https:\/\/radjow\.example\/console/)
+  await expect(page.getByRole('textbox', { name: 'Stuur dit door' })).toHaveValue(/De Proef op gruitlog, als brouwer[\s\S]*bram@brouwerij\.test[\s\S]*https:\/\/radjow\.example\/console/)
   await page.getByRole('button', { name: 'Sluiten' }).first().click()
 
   await invite('bram@brouwerij.test')
@@ -114,5 +114,5 @@ test('the public demo says so, until when, and where to get your own', async ({ 
   await serve(page, installation({ demoExpiresAt: '2027-01-05T14:30:00.000Z' }))
   await page.goto('/console')
   await expect(page.getByTestId('demo-banner')).toContainText('15:30')
-  await expect(page.getByRole('link', { name: 'Installeer je eigen Radjow' })).toHaveAttribute('href', 'https://radjow.example/install')
+  await expect(page.getByRole('link', { name: 'Installeer je eigen gruitlog' })).toHaveAttribute('href', 'https://radjow.example/install')
 })

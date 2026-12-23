@@ -189,7 +189,7 @@ export interface ReturnLine {
   levy: Levy
   year: number
   bracket: Bracket
-  // False: not something Radjow can work out; the amounts are missing then.
+  // False: not something gruitlog can work out; the amounts are missing then.
   known: boolean
   litres?: number
   band?: number

@@ -1,8 +1,8 @@
 # radjow-frontends
 
-Radjow's screens. No address of its own:
+gruitlog's screens. No address of its own:
 [radjow-bff](https://github.com/radjow-org/radjow-bff) serves them. What
-Radjow is: [radjow](https://github.com/radjow-org/radjow).
+gruitlog is: [radjow](https://github.com/radjow-org/radjow).
 
 | Screen | Address | |
 |---|---|---|

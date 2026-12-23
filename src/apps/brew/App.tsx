@@ -16,6 +16,7 @@ import { Gate, signOut } from '@/shared/gate'
 import { useLocale, useMessages } from '@/shared/i18n'
 import { LanguagePicker } from '@/shared/i18n/language-picker'
 import { OrgProvider, useOrg } from '@/shared/org-context'
+import { PushSwitch } from '@/shared/push-switch'
 import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { BREW_MESSAGES } from './messages'
 
@@ -108,6 +109,7 @@ function Brewhouse({ screen }: { screen: string }) {
           </a>
         ))}
       </nav>
+      {mayRecord && <PushSwitch key={currentOrg!.id} org={currentOrg!.id} offer />}
       <ConsoleLink />
     </div>
   )

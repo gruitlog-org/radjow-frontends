@@ -19,7 +19,7 @@ interface OrgState {
   canCreate: boolean
   // One of the installation's own admins: the console offers them the installer.
   instanceAdmin: boolean
-  // Only in the public demo: where to get a Radjow of one's own.
+  // Only in the public demo: where to get a gruitlog of one's own.
   installUrl: string | null
 }
 

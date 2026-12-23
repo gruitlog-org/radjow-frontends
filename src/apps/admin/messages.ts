@@ -14,7 +14,7 @@ const nl = {
   nav: { overview: 'Overzicht', materials: 'Grondstoffen', brews: 'Brouwsels', lots: 'Partijen', trace: 'Traceren', reports: 'Rapporten', recipes: 'Recepten', lists: 'Lijsten', users: 'Gebruikers', settings: 'Instellingen', help: 'Zo werkt het' },
   installer: 'Installatie',
   demo: (until: string) => `Dit is een demo met verzonnen gegevens. Probeer gerust alles: hij verdwijnt om ${until}.`,
-  demoInstall: 'Zelf aan de slag? Installeer je eigen Radjow',
+  demoInstall: 'Zelf aan de slag? Installeer je eigen gruitlog',
   roles: { admin: 'Beheerder', brewer: 'Brouwer', viewer: 'Lezer' },
   roleHints: { admin: 'Alles, ook gebruikers en instellingen', brewer: 'Registreren en rapporteren', viewer: 'Alleen kijken, bv. de boekhouder' },
 
@@ -135,7 +135,7 @@ const fr: typeof nl = {
   nav: { overview: 'Aperçu', materials: 'Matières premières', brews: 'Brassins', lots: 'Lots', trace: 'Traçabilité', reports: 'Rapports', recipes: 'Recettes', lists: 'Listes', users: 'Utilisateurs', settings: 'Paramètres', help: 'Comment ça marche' },
   installer: 'Installation',
   demo: (until: string) => `Ceci est une démo avec des données inventées. Essayez tout : elle disparaît à ${until}.`,
-  demoInstall: 'Envie de commencer ? Installez votre propre Radjow',
+  demoInstall: 'Envie de commencer ? Installez votre propre gruitlog',
   roles: { admin: 'Administrateur', brewer: 'Brasseur', viewer: 'Lecteur' },
   roleHints: { admin: 'Tout, y compris les utilisateurs et les paramètres', brewer: 'Enregistrer et établir les rapports', viewer: 'Consulter seulement, p. ex. le comptable' },
 
@@ -256,7 +256,7 @@ const en: typeof nl = {
   nav: { overview: 'Overview', materials: 'Materials', brews: 'Brews', lots: 'Lots', trace: 'Trace', reports: 'Reports', recipes: 'Recipes', lists: 'Lists', users: 'Users', settings: 'Settings', help: 'How it works' },
   installer: 'Installation',
   demo: (until: string) => `This is a demo with made-up data. Try anything you like: it disappears at ${until}.`,
-  demoInstall: 'Ready to start? Install your own Radjow',
+  demoInstall: 'Ready to start? Install your own gruitlog',
   roles: { admin: 'Administrator', brewer: 'Brewer', viewer: 'Reader' },
   roleHints: { admin: 'Everything, users and settings included', brewer: 'Record and report', viewer: 'Read only, e.g. the accountant' },
 

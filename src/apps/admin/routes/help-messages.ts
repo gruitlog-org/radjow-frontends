@@ -16,7 +16,7 @@ export const HELP_MESSAGES: Messages<Help> = {
       { title: 'Een brouwsel plannen en brouwen', text: 'Drie dagen vooraf geef je het aan bij de douane. Op de brouwdag boek je wat er in de ketel gaat, en daarna af en toe een meting van de gisting.' },
       { title: 'Afvullen', text: 'Het bier gaat in flessen of vaten en krijgt een eigen lotnummer. Er zijn nog geen accijnzen verschuldigd: het staat onder schorsing.' },
       { title: 'Uitslaan en verkopen', text: 'Het bier verlaat het belastingentrepot, naar een klant of naar je eigen toog. Vanaf dan moet je er accijnzen op betalen.' },
-      { title: 'Aangeven', text: 'Elke week tel je op wat er uitgeslagen is. Radjow rekent het bedrag uit; jij dient het in tegen donderdag.' },
+      { title: 'Aangeven', text: 'Elke week tel je op wat er uitgeslagen is. gruitlog rekent het bedrag uit; jij dient het in tegen donderdag.' },
     ],
     wordsTitle: 'Woorden die je tegenkomt',
     words: [
@@ -39,7 +39,7 @@ export const HELP_MESSAGES: Messages<Help> = {
       { title: 'Prévoir un brassin et brasser', text: 'Trois jours avant, vous le déclarez à la douane. Le jour du brassage, vous enregistrez ce qui va dans la cuve, puis de temps en temps une mesure de la fermentation.' },
       { title: 'Conditionner', text: 'La bière va en bouteilles ou en fûts et reçoit son propre numéro de lot. Aucune accise n’est encore due : elle est en suspension.' },
       { title: 'Mettre à la consommation et vendre', text: 'La bière quitte l’entrepôt fiscal, vers un client ou votre propre comptoir. À partir de là, vous devez payer les accises.' },
-      { title: 'Déclarer', text: 'Chaque semaine, vous additionnez ce qui est sorti. Radjow calcule le montant ; vous l’introduisez pour le jeudi.' },
+      { title: 'Déclarer', text: 'Chaque semaine, vous additionnez ce qui est sorti. gruitlog calcule le montant ; vous l’introduisez pour le jeudi.' },
     ],
     wordsTitle: 'Les mots que vous rencontrerez',
     words: [
@@ -62,7 +62,7 @@ export const HELP_MESSAGES: Messages<Help> = {
       { title: 'Plan a brew, and brew', text: 'Three days before, you declare it to customs. On brew day you record what goes into the kettle, and after that a fermentation reading now and then.' },
       { title: 'Package', text: 'The beer goes into bottles or kegs and gets a lot number of its own. No excise is due yet: it is under suspension.' },
       { title: 'Release and sell', text: 'The beer leaves the tax warehouse, to a customer or to your own bar. From then on you owe excise on it.' },
-      { title: 'Declare', text: 'Every week you add up what was released. Radjow works out the amount; you file it by Thursday.' },
+      { title: 'Declare', text: 'Every week you add up what was released. gruitlog works out the amount; you file it by Thursday.' },
     ],
     wordsTitle: 'Words you will meet',
     words: [

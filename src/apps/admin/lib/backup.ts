@@ -130,4 +130,4 @@ export function download(name: string, type: string, text: string) {
 
 // "brouwerij-de-proef-2026-12-23.json"
 export const fileName = (brewery: string, day: string, rest: string) =>
-  `${brewery.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'radjow'}-${day}${rest}`
+  `${brewery.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gruitlog'}-${day}${rest}`

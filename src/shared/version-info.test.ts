@@ -6,7 +6,7 @@ describe('version info', () => {
   it('takes the installation’s own source and release', () => {
     const info = pickVersionInfo({ source_url: 'https://example.org/fork', release: '0.1.4' })
     expect(info).toEqual({ sourceUrl: 'https://example.org/fork', release: '0.1.4', installer: false })
-    expect(versionLabel(info)).toBe('Radjow 0.1.4')
+    expect(versionLabel(info)).toBe('gruitlog 0.1.4')
   })
 
   it('knows whether the installer is there', () => {
@@ -19,7 +19,7 @@ describe('version info', () => {
   })
 
   it('no answer: the name alone; no release: main', () => {
-    expect(versionLabel(pickVersionInfo(null))).toBe('Radjow')
-    expect(versionLabel(pickVersionInfo({ release: null }))).toBe('Radjow main')
+    expect(versionLabel(pickVersionInfo(null))).toBe('gruitlog')
+    expect(versionLabel(pickVersionInfo({ release: null }))).toBe('gruitlog main')
   })
 })

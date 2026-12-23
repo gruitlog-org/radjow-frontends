@@ -17,10 +17,10 @@ import { GRAIN, STEPS } from '../src/shared/mark.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const out = path.join(root, 'public/icons')
 
-// glyph: a lucide icon, or 'mark', Radjow's own; colors: the background's gradient, top to bottom.
+// glyph: a lucide icon, or 'mark', gruitlog's own; colors: the background's gradient, top to bottom.
 export const ICONS = [
-  { key: 'brew', glyph: 'mark', colors: ['#f59e0b', '#b45309'], name: 'Radjow', start: '/' },
-  { key: 'admin', glyph: 'layout-dashboard', colors: ['#78716c', '#292524'], name: 'Radjow console', start: '/console' },
+  { key: 'brew', glyph: 'mark', colors: ['#f59e0b', '#b45309'], name: 'gruitlog', start: '/' },
+  { key: 'admin', glyph: 'layout-dashboard', colors: ['#78716c', '#292524'], name: 'gruitlog console', start: '/console' },
 ]
 
 const SIZE = 512

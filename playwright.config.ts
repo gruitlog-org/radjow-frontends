@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     locale: 'nl-BE',
+    // Not the machine's: GitHub's are on UTC.
+    timezoneId: 'Europe/Brussels',
     trace: 'retain-on-failure',
     // A browser that is already there, instead of Playwright's own.
     launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},

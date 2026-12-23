@@ -56,6 +56,7 @@ export async function serve(page: Page, state: Installation) {
     }
     // The register is empty here; what it does is tested for real in e2e-full/.
     if (method === 'GET' && /^\/org-1\/(partners|materials|formats|vessels|recipes|material-lots|brews|lots)$/.test(path)) return ok([])
+    if (path === '/org-1/push') return ok({ publicKey: null })
     if (path === '/org-1/tasks') return ok({ today: '2026-12-22', tasks: state.org?.address && state.org.warehousekeeperNo && state.org.warehouseNo ? [] : [{ kind: 'details', due: null, about: {}, target: null }] })
     const id = path.match(/^\/org-1\/members\/(\w+)$/)?.[1]
     const found = state.members.find((m) => m.id === id)

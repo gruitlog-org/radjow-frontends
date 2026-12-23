@@ -2,7 +2,7 @@ import type { Locale, Messages } from '@/shared/i18n'
 import type { Role } from '@/shared/api'
 import { PRODUCT_NAME } from '@/shared/product'
 
-// The invitation to pass on yourself (a message, a mail): Radjow sends no
+// The invitation to pass on yourself (a message, a mail): gruitlog sends no
 // mail of its own yet. In the brewery's language, and naming the address to
 // sign in with: only that one gets in.
 interface Copy {
