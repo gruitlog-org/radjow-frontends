@@ -18,6 +18,8 @@ const fr: ApiErrorMessages = {
   number_out_of_range: 'Ce nombre ne peut pas être correct',
   date_future: 'Cette date est dans le futur',
   unit_in_use: 'L’unité ne peut plus changer : il existe déjà des lots de cette matière première',
+  import_changed: 'Entre-temps, quelqu’un a ajouté quelque chose. Rien n’a été importé : choisissez à nouveau le fichier.',
+  stock_only_practising: 'Le stock ne s’importe que pendant l’exercice. Enregistrez-le comme une livraison.',
   import_line: 'La ligne {line} n’est pas correcte. Rien n’a été ajouté.',
   lot_required: 'Indiquez un numéro de lot',
   lot_no_taken: 'Ce numéro de lot existe déjà pour ce conditionnement',

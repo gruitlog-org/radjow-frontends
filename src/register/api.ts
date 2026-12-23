@@ -280,6 +280,7 @@ export function registerApi(org: string) {
     add: <L extends ListName>(list: L, row: Partial<Lists[L]>) => post<Lists[L]>(list, row),
     change: <L extends ListName>(list: L, id: string, row: Partial<Lists[L]>) => patch<Lists[L]>(`${list}/${id}`, row),
     importRows: <L extends ListName>(list: L, rows: Partial<Lists[L]>[]) => post<{ added: number; skipped: number }>(`${list}/import`, { rows }),
+    importAll: (body: unknown) => post<{ added: Record<string, number>; skipped: number }>('import', body),
     beers: () => get<Beer[]>('recipes'),
     addBeer: (beer: unknown) => post<{ id: string }>('recipes', beer),
     changeBeer: (id: string, beer: unknown) => patch(`recipes/${id}`, beer),

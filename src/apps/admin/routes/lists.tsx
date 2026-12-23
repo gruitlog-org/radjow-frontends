@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from '@tanstack/react-router'
-import { ClipboardPaste, Plus } from 'lucide-react'
+import { ClipboardPaste, FileSpreadsheet, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ActionButton, ActionDialog } from '@/register/action-dialog'
@@ -98,6 +98,12 @@ function ListPage({ name }: { name: ListName }) {
       <PageTitle title={m.nav.lists} subtitle={m.lists.subtitle}>
         {mayRecord && (
           <>
+            <Button asChild variant="outline">
+              <Link to="/settings/import">
+                <FileSpreadsheet />
+                {m.lists.template}
+              </Link>
+            </Button>
             {(name === 'materials' || name === 'partners') && (
               <ActionButton label={m.lists.paste} icon={<ClipboardPaste />} variant="outline" onDone={done}>
                 {(close) => <PasteForm name={name} onDone={close} />}

@@ -141,3 +141,16 @@ test('a practising brewery says so on every screen and every page of paper, and 
   await expect(page.getByTestId('practice-banner')).toHaveCount(0)
   expect(state.started).toEqual({ keep: 'lists', brewNumber: 88 })
 })
+
+test('the Excel template is handed out, and read back in this browser', async ({ page }) => {
+  const state = installation({ org: { ...brewery, practising: true } })
+  await serve(page, state)
+  await page.goto('/console/settings/import')
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Bestand downloaden' }).click()])
+  expect(file.suggestedFilename()).toMatch(/^gruitlog-gegevens-.*\.xlsx$/)
+  const chooser = page.getByLabel('Ingevuld bestand')
+  await chooser.setInputFiles((await file.path())!)
+  await expect(page.getByText('Er staat nog niets in dit bestand.')).toBeVisible()
+  await chooser.setInputFiles({ name: 'x.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('iets anders') })
+  await expect(page.getByRole('alert')).toContainText('geen Excel-bestand')
+})

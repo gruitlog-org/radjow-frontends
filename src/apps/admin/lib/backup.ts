@@ -120,8 +120,8 @@ export async function restoreBackup(org: string, backup: Backup, progress: Progr
   await markMade(org)
 }
 
-export function download(name: string, type: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
+export function download(name: string, type: string, content: string | Uint8Array<ArrayBuffer>) {
+  const url = URL.createObjectURL(new Blob([content], { type }))
   const a = document.createElement('a')
   a.href = url
   a.download = name

@@ -54,6 +54,7 @@ const nl = {
     subtitle: 'Wat je bij het boeken kan kiezen.',
     names: { partners: 'Leveranciers en klanten', materials: 'Grondstoffen', formats: 'Verpakkingen', vessels: 'Vaten' },
     empty: 'Deze lijst is nog leeg.',
+    template: 'Alles in één Excel-bestand',
     showArchived: 'Toon ook wat gearchiveerd is',
     contact: 'Contact bij een terugroeping',
     exciseNo: 'Accijnsnummer',
@@ -105,7 +106,7 @@ const nl = {
     copied: 'Gekopieerd',
   },
 
-  settingsNav: { brewery: 'Brouwerij', backup: 'Back-up en export', practice: 'Oefenen en starten', preferences: 'Voorkeuren' },
+  settingsNav: { brewery: 'Brouwerij', import: 'Importeren', backup: 'Back-up en export', practice: 'Oefenen en starten', preferences: 'Voorkeuren' },
   brewery: {
     subtitle: 'Deze gegevens komen op de registers en aangiften.',
     readOnly: 'Alleen een beheerder kan dit aanpassen.',
@@ -175,6 +176,7 @@ const fr: typeof nl = {
     subtitle: 'Ce que vous pouvez choisir lors d’un enregistrement.',
     names: { partners: 'Fournisseurs et clients', materials: 'Matières premières', formats: 'Conditionnements', vessels: 'Cuves' },
     empty: 'Cette liste est encore vide.',
+    template: 'Tout dans un fichier Excel',
     showArchived: 'Afficher aussi les éléments archivés',
     contact: 'Contact en cas de rappel',
     exciseNo: 'Numéro d’accise',
@@ -226,7 +228,7 @@ const fr: typeof nl = {
     copied: 'Copié',
   },
 
-  settingsNav: { brewery: 'Brasserie', backup: 'Sauvegarde et export', practice: 'Exercice et démarrage', preferences: 'Préférences' },
+  settingsNav: { brewery: 'Brasserie', import: 'Importer', backup: 'Sauvegarde et export', practice: 'Exercice et démarrage', preferences: 'Préférences' },
   brewery: {
     subtitle: 'Ces données figurent sur les registres et les déclarations.',
     readOnly: 'Seul un administrateur peut les modifier.',
@@ -296,6 +298,7 @@ const en: typeof nl = {
     subtitle: 'What you can choose when recording.',
     names: { partners: 'Suppliers and customers', materials: 'Materials', formats: 'Formats', vessels: 'Vessels' },
     empty: 'This list is still empty.',
+    template: 'All in one Excel file',
     showArchived: 'Show archived ones too',
     contact: 'Contact in a recall',
     exciseNo: 'Excise number',
@@ -347,7 +350,7 @@ const en: typeof nl = {
     copied: 'Copied',
   },
 
-  settingsNav: { brewery: 'Brewery', backup: 'Backup and export', practice: 'Practise and start', preferences: 'Preferences' },
+  settingsNav: { brewery: 'Brewery', import: 'Import', backup: 'Backup and export', practice: 'Practise and start', preferences: 'Preferences' },
   brewery: {
     subtitle: 'These details go on the registers and declarations.',
     readOnly: 'Only an administrator can change this.',
