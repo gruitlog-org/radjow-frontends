@@ -16,7 +16,7 @@ export interface Installation {
   started?: unknown
 }
 
-export const brewery: Organization = { id: 'org-1', name: 'Brouwerij De Proef', locale: 'nl', address: null, warehousekeeperNo: null, warehouseNo: null, paymentMode: 'immediate', practising: false, startedOn: null, createdAt: '2027-01-01T00:00:00.000Z' }
+export const brewery: Organization = { id: 'org-1', name: 'Brouwerij De Proef', locale: 'nl', address: null, warehousekeeperNo: null, warehouseNo: null, paymentMode: 'immediate', practising: false, startedOn: null, copyOf: null, createdAt: '2027-01-01T00:00:00.000Z' }
 const member = (id: string, email: string, role: Role, status: Member['status'], you = false): Member => ({ id, email, role, status, you, invitedAt: '2027-01-01T00:00:00.000Z', acceptedAt: null })
 
 export function installation(over: Partial<Installation> = {}): Installation {
@@ -54,7 +54,7 @@ export async function serve(page: Page, state: Installation) {
       if (state.members.some((m) => m.email === email)) return ok({ error: 'al lid', code: 'already_member' }, 409)
       const added = member(`m${state.members.length + 1}`, email, role as Role, 'pending')
       state.members.push(added)
-      return ok({ ...added, loginUrl: 'https://radjow.example/console' }, 201)
+      return ok({ ...added, loginUrl: 'https://radjow.example/console', mailed: false }, 201)
     }
     // The register is empty here; what it does is tested for real in e2e-full/.
     if (method === 'GET' && /^\/org-1\/(partners|materials|formats|vessels|recipes|material-lots|brews|lots)$/.test(path)) return ok([])
@@ -64,6 +64,8 @@ export async function serve(page: Page, state: Installation) {
       state.started = input()
       return ok({ ok: true })
     }
+    if (path === '/org-1/mail') return ok({ offered: false, on: false, address: 'an@brouwerij.test' })
+    if (path === '/org-1/practice/copy') return ok({ id: null })
     if (path === '/org-1/push') return ok({ publicKey: null })
     if (path === '/org-1/tasks') return ok({ today: '2026-12-22', tasks: state.org?.address && state.org.warehousekeeperNo && state.org.warehouseNo ? [] : [{ kind: 'details', due: null, about: {}, target: null }] })
     const id = path.match(/^\/org-1\/members\/(\w+)$/)?.[1]

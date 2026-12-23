@@ -8,6 +8,7 @@ import { REGISTER_MESSAGES } from './messages'
 import { LoadError, Notice, useNotice } from './notice'
 import { formatDay, formatMoment, formatQuantity, formatScaled, formatVolume } from './numbers'
 import { useLoaded, useRegister } from './use-register'
+import { PURPOSES, VesselsForm } from './vessels'
 
 // One brew, the same on the phone and in the console.
 export function BrewView({ brewId, lotLink }: { brewId: string; lotLink?: (id: string, lotNo: string) => ReactNode }) {
@@ -28,6 +29,7 @@ export function BrewView({ brewId, lotLink }: { brewId: string; lotLink?: (id: s
     [m.endAt, brew.endAt && formatMoment(brew.endAt, locale)],
     [m.wortVolume, brew.wortMl === null ? null : formatScaled(brew.wortMl, 3, locale)],
     [m.wortPlato, brew.wortPlatoC === null ? null : formatScaled(brew.wortPlatoC, 2, locale)],
+    ...PURPOSES.map(({ key }): [string, string | null] => [`${m.vessels}, ${m.purposes[key].toLowerCase()}`, brew.vessels.filter((v) => v.purpose === key).map((v) => v.number).join(', ') || null]),
     [m.remarks, brew.remarks],
   ]
   return (
@@ -56,6 +58,9 @@ export function BrewView({ brewId, lotLink }: { brewId: string; lotLink?: (id: s
           )}
           <ActionButton label={m.brewData} variant="outline" onDone={done}>
             {(close) => <BrewDataForm brew={brew} onDone={close} />}
+          </ActionButton>
+          <ActionButton label={m.vessels} variant="outline" onDone={done}>
+            {(close) => <VesselsForm brew={brew} onDone={close} />}
           </ActionButton>
         </div>
       )}

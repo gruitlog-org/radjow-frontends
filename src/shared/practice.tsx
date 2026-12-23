@@ -9,6 +9,8 @@ const nl = {
   stamp: 'OEFENING',
   banner: 'Je bent aan het oefenen: probeer gerust alles, het telt nog niet.',
   more: 'Opnieuw beginnen of echt starten',
+  copy: 'Dit is een oefenkopie: probeer gerust alles. Je echte register verandert niet.',
+  back: 'Terug naar je echte brouwerij',
   filedTitle: 'Heb je dit echt ingediend bij de douane?',
   filedNo: 'Nee, ik oefen',
   filedYes: 'Ja, echt ingediend',
@@ -20,6 +22,8 @@ const fr: Texts = {
   stamp: 'EXERCICE',
   banner: 'Vous vous exercez : essayez tout, rien ne compte encore.',
   more: 'Recommencer ou démarrer pour de bon',
+  copy: 'Ceci est une copie d’exercice : essayez tout. Votre vrai registre ne change pas.',
+  back: 'Retour à votre vraie brasserie',
   filedTitle: 'L’avez-vous vraiment introduite à la douane ?',
   filedNo: 'Non, je m’exerce',
   filedYes: 'Oui, vraiment introduite',
@@ -30,6 +34,8 @@ const en: Texts = {
   stamp: 'PRACTICE',
   banner: 'You are practising: try anything you like, nothing counts yet.',
   more: 'Start over or start for real',
+  copy: 'This is a practice copy: try anything you like. Your real register does not change.',
+  back: 'Back to your real brewery',
   filedTitle: 'Did you really file this with customs?',
   filedNo: 'No, I am practising',
   filedYes: 'Yes, really filed',
@@ -39,19 +45,28 @@ const en: Texts = {
 export const PRACTICE_MESSAGES: Messages<Texts> = { nl, fr, en }
 
 export const resetPractice = (org: string, keep: 'lists' | 'nothing') => orgRequest(org, 'practice/reset', 'POST', { keep })
+export const getCopy = (org: string) => orgRequest<{ id: string | null; madeAt?: string }>(org, 'practice/copy')
+export const makeCopy = (org: string, keep: 'all' | 'lists') => orgRequest<{ id: string }>(org, 'practice/copy', 'POST', { keep })
+export const dropCopy = (org: string) => orgRequest(org, 'practice/copy', 'DELETE')
 export const startForReal = (org: string, start: { keep: 'all' | 'lists'; brewNumber?: number; filed?: string }) => orgRequest(org, 'practice/start', 'POST', start)
 
 // On every screen, and across every printed page: an exercise must not be
 // taken for the real thing.
 export function PracticeBanner() {
   const m = useMessages(PRACTICE_MESSAGES)
-  const { currentOrg } = useOrg()
+  const { currentOrg, orgs, setCurrentOrgId } = useOrg()
   if (!currentOrg?.practising) return null
+  const real = orgs.find((o) => o.id === currentOrg.copyOf)
   return (
     <>
       <p role="note" data-testid="practice-banner" className="mb-4 rounded-lg border border-sky-600/40 bg-sky-500/10 px-3 py-2 text-sm print:hidden">
-        {m.banner}{' '}
-        {currentOrg.role === 'admin' && (
+        {currentOrg.copyOf ? m.copy : m.banner}{' '}
+        {real && (
+          <button type="button" className="font-medium underline underline-offset-4" onClick={() => setCurrentOrgId(real.id)}>
+            {m.back}
+          </button>
+        )}
+        {!currentOrg.copyOf && currentOrg.role === 'admin' && (
           <a href="/console/settings/practice" className="font-medium underline underline-offset-4">
             {m.more}
           </a>
@@ -72,7 +87,9 @@ export function useFiling() {
   const [real, setReal] = useState(false)
   // Filed already, when only starting for real failed: not twice.
   const [filed, setFiled] = useState<string | null>(null)
-  const { id, practising, role } = currentOrg!
+  const { id, role } = currentOrg!
+  // In a copy nothing is ever real.
+  const practising = currentOrg!.practising && !currentOrg!.copyOf
 
   async function submit(file: () => Promise<string>) {
     const paper = filed ?? (await file())

@@ -1,5 +1,4 @@
 import type { Messages } from '@/shared/i18n'
-import { PRODUCT_NAME as PRODUCT } from '@/shared/product'
 
 const nl = {
   source: 'Broncode',
@@ -90,7 +89,7 @@ const nl = {
   users: {
     subtitle: (brewery: string) => `Wie toegang heeft tot ${brewery}`,
     invite: 'Iemand uitnodigen',
-    inviteHint: 'Je krijgt een tekst om zelf door te sturen. De uitnodiging geldt enkel voor dit e-mailadres.',
+    inviteHint: 'Is er e-mail ingesteld, dan krijgt die persoon een mail. Je krijgt ook een tekst om zelf door te sturen. De uitnodiging geldt enkel voor dit e-mailadres.',
     email: 'E-mailadres',
     role: 'Rol',
     status: 'Status',
@@ -102,7 +101,11 @@ const nl = {
     removeTitle: 'Toegang afnemen?',
     removeText: (email: string) => `${email} kan daarna niet meer in de gegevens van de brouwerij. Wat al geregistreerd is, blijft staan.`,
     shareTitle: 'Stuur dit door',
-    shareText: (email: string) => `${PRODUCT} verstuurt nog geen mails: bezorg deze tekst zelf aan ${email}.`,
+    shareText: (email: string) => `Bezorg deze tekst aan ${email}.`,
+    mailedTitle: 'De uitnodiging is gemaild',
+    mailedText: (email: string) => `Ze is onderweg naar ${email}. Komt ze niet aan, kijk dan in de spam of stuur deze tekst zelf.`,
+    mailIt: 'Mailen',
+    notMailed: 'De mail is niet vertrokken. Kijk bij Installatie of e-mail ingesteld is, of stuur de tekst zelf.',
     copy: 'Kopiëren',
     copied: 'Gekopieerd',
   },
@@ -213,7 +216,7 @@ const fr: typeof nl = {
   users: {
     subtitle: (brewery) => `Qui a accès à ${brewery}`,
     invite: 'Inviter quelqu’un',
-    inviteHint: 'Vous recevez un texte à transmettre vous-même. L’invitation ne vaut que pour cette adresse e-mail.',
+    inviteHint: 'Si l’e-mail est configuré, cette personne reçoit un message. Vous recevez aussi un texte à transmettre vous-même. L’invitation ne vaut que pour cette adresse e-mail.',
     email: 'Adresse e-mail',
     role: 'Rôle',
     status: 'Statut',
@@ -225,7 +228,11 @@ const fr: typeof nl = {
     removeTitle: 'Retirer l’accès ?',
     removeText: (email) => `${email} n’aura plus accès aux données de la brasserie. Ce qui est déjà enregistré reste en place.`,
     shareTitle: 'Transmettez ceci',
-    shareText: (email) => `${PRODUCT} n’envoie pas encore d’e-mails : transmettez vous-même ce texte à ${email}.`,
+    shareText: (email) => `Transmettez ce texte à ${email}.`,
+    mailedTitle: 'L’invitation est envoyée',
+    mailedText: (email) => `Elle est en route vers ${email}. Si elle n’arrive pas, regardez dans les indésirables ou transmettez ce texte vous-même.`,
+    mailIt: 'Envoyer par e-mail',
+    notMailed: 'L’e-mail n’est pas parti. Vérifiez sous Installation si l’e-mail est configuré, ou transmettez le texte vous-même.',
     copy: 'Copier',
     copied: 'Copié',
   },
@@ -336,7 +343,7 @@ const en: typeof nl = {
   users: {
     subtitle: (brewery) => `Who has access to ${brewery}`,
     invite: 'Invite someone',
-    inviteHint: 'You get a text to pass on yourself. The invitation is for this email address only.',
+    inviteHint: 'If email is set up, this person gets one. You also get a text to pass on yourself. The invitation is for this email address only.',
     email: 'Email address',
     role: 'Role',
     status: 'Status',
@@ -348,7 +355,11 @@ const en: typeof nl = {
     removeTitle: 'Remove access?',
     removeText: (email) => `${email} will no longer have access to the brewery’s data. What is already recorded stays.`,
     shareTitle: 'Pass this on',
-    shareText: (email) => `${PRODUCT} sends no mail yet: pass this text on to ${email} yourself.`,
+    shareText: (email) => `Pass this text on to ${email}.`,
+    mailedTitle: 'The invitation has been emailed',
+    mailedText: (email) => `It is on its way to ${email}. If it does not arrive, look in the spam or pass this text on yourself.`,
+    mailIt: 'Email it',
+    notMailed: 'The email was not sent. See under Installation whether email is set up, or pass the text on yourself.',
     copy: 'Copy',
     copied: 'Copied',
   },

@@ -1,5 +1,5 @@
 import type { Messages } from '@/shared/i18n'
-import type { BrewStatus, Duty, Levy, MaterialKind, MovementKind, ReadingKind, VesselKind } from './api'
+import type { BrewStatus, Duty, Levy, MaterialKind, MovementKind, Purpose, ReadingKind, VesselKind } from './api'
 
 const nl = {
   busy: 'Bezig…',
@@ -67,6 +67,11 @@ const nl = {
   value: 'Waarde',
   packagedLots: 'Afgevulde partijen',
   noBrews: 'Er zijn nog geen brouwsels.',
+  vessels: 'Vaten',
+  purposes: { mash: 'Beslag', collection: 'Wort bijeen', fermentation: 'Gisting', conditioning: 'Lagering' } as Record<Purpose, string>,
+  noVessels: 'Zet eerst je vaten in de lijsten.',
+  toVessels: 'Naar de lijst van de vaten',
+  vesselsSaved: 'Bewaard',
   packagedAs: 'Bier op het etiket',
   packagedAsHint: 'Kies een ander bier als het bijvoorbeeld op vat gerijpt of gemengd is.',
   newBeerName: 'Nieuw bier zonder recept',
@@ -171,6 +176,11 @@ const fr: RegisterMessages = {
   value: 'Valeur',
   packagedLots: 'Lots conditionnés',
   noBrews: 'Il n’y a pas encore de brassins.',
+  vessels: 'Cuves',
+  purposes: { mash: 'Empâtage', collection: 'Moût rassemblé', fermentation: 'Fermentation', conditioning: 'Garde' },
+  noVessels: 'Mettez d’abord vos cuves dans les listes.',
+  toVessels: 'Vers la liste des cuves',
+  vesselsSaved: 'Enregistré',
   packagedAs: 'Bière sur l’étiquette',
   packagedAsHint: 'Choisissez une autre bière si elle a par exemple vieilli en fût ou été assemblée.',
   newBeerName: 'Nouvelle bière sans recette',
@@ -274,6 +284,11 @@ const en: RegisterMessages = {
   value: 'Value',
   packagedLots: 'Packaged lots',
   noBrews: 'There are no brews yet.',
+  vessels: 'Vessels',
+  purposes: { mash: 'Mash', collection: 'Wort collected', fermentation: 'Fermentation', conditioning: 'Conditioning' },
+  noVessels: 'Put your vessels in the lists first.',
+  toVessels: 'To the list of vessels',
+  vesselsSaved: 'Saved',
   packagedAs: 'Beer on the label',
   packagedAsHint: 'Choose another beer when it was barrel-aged or blended, for example.',
   newBeerName: 'New beer without a recipe',

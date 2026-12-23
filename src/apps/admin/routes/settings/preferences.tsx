@@ -1,6 +1,7 @@
 import { useMessages } from '@/shared/i18n'
 import { LanguagePicker } from '@/shared/i18n/language-picker'
 import { useOrg } from '@/shared/org-context'
+import { MailSwitch } from '@/shared/mail-switch'
 import { PushSwitch } from '@/shared/push-switch'
 import { ThemePicker } from '@/shared/theme-picker'
 import { ADMIN_MESSAGES } from '../../messages'
@@ -20,6 +21,7 @@ export default function PreferencesPage() {
         <ThemePicker withLabels />
       </div>
       {org.role !== 'viewer' && <PushSwitch key={org.id} org={org.id} />}
+      {org.role !== 'viewer' && !org.demoExpiresAt && !org.copyOf && <MailSwitch key={`mail-${org.id}`} org={org.id} />}
     </div>
   )
 }

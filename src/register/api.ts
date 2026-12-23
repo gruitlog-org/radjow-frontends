@@ -9,6 +9,8 @@ export const VESSEL_KINDS: VesselKind[] = ['mash', 'kettle', 'collection', 'ferm
 export type Levy = 'single_use' | 'reusable' | 'none'
 export const LEVIES: Levy[] = ['single_use', 'reusable', 'none']
 
+export type Purpose = 'mash' | 'collection' | 'fermentation' | 'conditioning'
+
 interface Row {
   id: string
   archived: boolean
@@ -110,6 +112,7 @@ export interface BrewDetail extends Brew {
   used: { id: string; on: string; quantity: number; by: string; lotId: string; supplierLot: string | null; materialId: string; material: string; unit: Unit; supplier: string }[]
   readings: { id: string; takenAt: string; kind: ReadingKind; value: number | null; note: string | null; by: string }[]
   lots: { id: string; lotNo: string; beer: string; format: string; packagedOn: string; volumeMl: number }[]
+  vessels: { id: string; number: string; kind: VesselKind; purpose: Purpose }[]
 }
 
 export interface FinishedLot {
@@ -295,6 +298,7 @@ export function registerApi(org: string) {
     planBrew: (body: { recipeId: string; mashAt: string }) => post<{ id: string; number: number }>('brews', body),
     changeBrew: (id: string, body: Partial<Brew>) => patch(`brews/${id}`, body),
     consume: (brewId: string, body: unknown) => post(`brews/${brewId}/consumption`, body),
+    setVessels: (brewId: string, vessels: { id: string; purpose: Purpose }[]) => orgRequest<{ ok: true }>(org, `brews/${brewId}/vessels`, 'PUT', { vessels }),
     addReading: (brewId: string, body: unknown) => post(`brews/${brewId}/readings`, body),
     lots: (all = false) => get<FinishedLot[]>(`lots${all ? '?all=1' : ''}`),
     lot: (id: string) => get<FinishedLot & { movements: Movement[] }>(`lots/${id}`),

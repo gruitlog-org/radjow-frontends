@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ChevronRight, ClipboardPen, Euro, Package, Search, Wheat } from 'lucide-react'
+import { BookOpen, ChevronRight, ClipboardPen, Euro, Package, Search, Wheat } from 'lucide-react'
 import { useMessages } from '@/shared/i18n'
 import { PageTitle } from '../../components/page-title'
 import { ADMIN_MESSAGES } from '../../messages'
@@ -10,6 +10,7 @@ const REPORTS = [
   { key: 'declarations', to: '/reports/declarations', icon: ClipboardPen },
   { key: 'materials', to: '/reports/registers/materials', icon: Wheat },
   { key: 'finished', to: '/reports/registers/finished', icon: Package },
+  { key: 'baseList', to: '/reports/base-list', icon: BookOpen },
   { key: 'recall', to: '/trace', icon: Search },
 ] as const
 

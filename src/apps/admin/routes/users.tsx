@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { inviteMember, listMembers, removeMember, updateMemberRole, type Member, type Role } from '@/shared/api'
+import { inviteMember, listMembers, mailInvitation, removeMember, updateMemberRole, type Member, type Role } from '@/shared/api'
 import { useMessages } from '@/shared/i18n'
 import { useOrg } from '@/shared/org-context'
 import { useAsync } from '@/shared/use-async'
@@ -27,10 +27,10 @@ export default function UsersPage() {
   const [actionError, setActionError] = useState<string | null>(null)
   const [inviting, setInviting] = useState(false)
   const [removing, setRemoving] = useState<Member | null>(null)
-  const [share, setShare] = useState<{ email: string; text: string } | null>(null)
+  const [share, setShare] = useState<{ id: string; email: string; text: string; mailed: boolean | null } | null>(null)
 
-  const showInvite = (member: Pick<Member, 'email' | 'role'>, url = `${window.location.origin}/console`) =>
-    setShare({ email: member.email, text: inviteText({ brewery: org.name, role: member.role, email: member.email, url, locale: org.locale }) })
+  const showInvite = (member: Pick<Member, 'id' | 'email' | 'role'>, mailed: boolean | null = null, url = `${window.location.origin}/console`) =>
+    setShare({ id: member.id, mailed, email: member.email, text: inviteText({ brewery: org.name, role: member.role, email: member.email, url, locale: org.locale }) })
 
   async function run(action: () => Promise<unknown>) {
     setActionError(null)
@@ -105,7 +105,7 @@ export default function UsersPage() {
             onInvited={(member) => {
               setInviting(false)
               reload()
-              showInvite(member, member.loginUrl)
+              showInvite(member, member.mailed, member.loginUrl)
             }}
           />
         </DialogContent>
@@ -136,13 +136,13 @@ export default function UsersPage() {
       </Dialog>
 
       <Dialog open={share !== null} onOpenChange={(open) => !open && setShare(null)}>
-        <DialogContent>{share && <ShareInvite {...share} onClose={() => setShare(null)} />}</DialogContent>
+        <DialogContent>{share && <ShareInvite {...share} orgId={org.id} onClose={() => setShare(null)} />}</DialogContent>
       </Dialog>
     </div>
   )
 }
 
-function InviteForm({ orgId, onInvited }: { orgId: string; onInvited: (member: Member & { loginUrl: string }) => void }) {
+function InviteForm({ orgId, onInvited }: { orgId: string; onInvited: (member: Member & { loginUrl: string; mailed: boolean }) => void }) {
   const m = useMessages(ADMIN_MESSAGES)
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<Role>('brewer')
@@ -190,9 +190,23 @@ function InviteForm({ orgId, onInvited }: { orgId: string; onInvited: (member: M
   )
 }
 
-function ShareInvite({ email, text, onClose }: { email: string; text: string; onClose: () => void }) {
+// `mailed`: null when it is only shown again.
+function ShareInvite({ orgId, id, email, text, mailed: before, onClose }: { orgId: string; id: string; email: string; text: string; mailed: boolean | null; onClose: () => void }) {
   const m = useMessages(ADMIN_MESSAGES)
   const [copied, setCopied] = useState(false)
+  const [mailed, setMailed] = useState(before)
+  const [failed, setFailed] = useState<string | null>(null)
+
+  async function mail() {
+    setFailed(null)
+    try {
+      const sent = (await mailInvitation(orgId, id)).mailed
+      setMailed(sent)
+      if (!sent) setFailed(m.users.notMailed)
+    } catch (err) {
+      setFailed(message(err))
+    }
+  }
 
   async function copy() {
     try {
@@ -206,8 +220,8 @@ function ShareInvite({ email, text, onClose }: { email: string; text: string; on
   return (
     <>
       <DialogHeader>
-        <DialogTitle>{m.users.shareTitle}</DialogTitle>
-        <DialogDescription>{m.users.shareText(email)}</DialogDescription>
+        <DialogTitle>{mailed ? m.users.mailedTitle : m.users.shareTitle}</DialogTitle>
+        <DialogDescription>{mailed ? m.users.mailedText(email) : m.users.shareText(email)}</DialogDescription>
       </DialogHeader>
       <textarea
         readOnly
@@ -217,10 +231,20 @@ function ShareInvite({ email, text, onClose }: { email: string; text: string; on
         onFocus={(e) => e.currentTarget.select()}
         className="w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
       />
+      {failed && (
+        <p role="alert" className="text-sm text-destructive">
+          {failed}
+        </p>
+      )}
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
           {m.close}
         </Button>
+        {mailed === null && (
+          <Button variant="outline" onClick={() => void mail()}>
+            {m.users.mailIt}
+          </Button>
+        )}
         <Button onClick={copy}>
           <Copy />
           {copied ? m.users.copied : m.users.copy}

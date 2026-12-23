@@ -45,6 +45,8 @@ export interface Membership {
   demoExpiresAt?: string | null
   // Trying it out: nothing counts yet (shared/practice.tsx).
   practising?: boolean
+  // A copy to practise in, and of which brewery.
+  copyOf?: string | null
 }
 export const getMemberships = () => request<{ memberships: Membership[]; canCreateOrganization: boolean; instanceAdmin: boolean; installUrl?: string | null }>('/memberships')
 
@@ -61,9 +63,10 @@ export interface Organization {
   practising: boolean
   // The day it started for real.
   startedOn: string | null
+  copyOf: string | null
   createdAt: string
 }
-export type OrganizationChange = Partial<Omit<Organization, 'id' | 'createdAt' | 'practising' | 'startedOn'>>
+export type OrganizationChange = Partial<Omit<Organization, 'id' | 'createdAt' | 'practising' | 'startedOn' | 'copyOf'>>
 export const createOrganization = (name: string, locale: Locale) => request<Organization>('', 'POST', { name, locale })
 export const getOrganization = (id: string) => request<Organization>(at(id))
 export const updateOrganization = (id: string, change: OrganizationChange) => request<Organization>(at(id), 'PATCH', change)
@@ -78,6 +81,7 @@ export interface Member {
   you: boolean
 }
 export const listMembers = (orgId: string) => request<Member[]>(`${at(orgId)}/members`)
-export const inviteMember = (orgId: string, email: string, role: Role) => request<Member & { loginUrl: string }>(`${at(orgId)}/members`, 'POST', { email, role })
+export const inviteMember = (orgId: string, email: string, role: Role) => request<Member & { loginUrl: string; mailed: boolean }>(`${at(orgId)}/members`, 'POST', { email, role })
+export const mailInvitation = (orgId: string, id: string) => request<{ mailed: boolean }>(`${at(orgId)}/members${at(id)}/mail`, 'POST', {})
 export const updateMemberRole = (orgId: string, id: string, role: Role) => request<Member>(`${at(orgId)}/members${at(id)}`, 'PATCH', { role })
 export const removeMember = (orgId: string, id: string) => request<{ ok: true }>(`${at(orgId)}/members${at(id)}`, 'DELETE')

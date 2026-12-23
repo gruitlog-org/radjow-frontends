@@ -16,6 +16,7 @@ const ListsPage = lazy(() => import('./routes/lists'))
 const ReportsPage = lazy(() => import('./routes/reports'))
 const ReturnsPage = lazy(() => import('./routes/reports/returns'))
 const DeclarationsPage = lazy(() => import('./routes/reports/declarations'))
+const BaseListPage = lazy(() => import('./routes/reports/base-list'))
 const RegistersPage = lazy(() => import('./routes/reports/registers'))
 const HelpPage = lazy(() => import('./routes/help'))
 const UsersPage = lazy(() => import('./routes/users'))
@@ -41,6 +42,7 @@ const listsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/lists/
 const reportsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reports', component: ReportsPage })
 const returnsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reports/returns', component: ReturnsPage })
 const declarationsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reports/declarations', component: DeclarationsPage })
+const baseListRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reports/base-list', component: BaseListPage })
 const registersRoute = createRoute({ getParentRoute: () => rootRoute, path: '/reports/registers/$side', component: RegistersPage })
 const helpRoute = createRoute({ getParentRoute: () => rootRoute, path: '/help', component: HelpPage })
 const usersRoute = createRoute({ getParentRoute: () => rootRoute, path: '/users', component: UsersPage })
@@ -68,6 +70,7 @@ const routeTree = rootRoute.addChildren([
   returnsRoute,
   declarationsRoute,
   registersRoute,
+  baseListRoute,
   helpRoute,
   usersRoute,
   settingsRoute.addChildren([settingsIndexRoute, breweryRoute, importRoute, backupRoute, practiceRoute, preferencesRoute]),
