@@ -11,6 +11,7 @@ import { LoadError, Notice, useNotice } from '@/register/notice'
 import { daysUntil, formatDay, formatMoment, today } from '@/register/numbers'
 import { useLoaded, useRegister } from '@/register/use-register'
 import { useLocale, useMessages } from '@/shared/i18n'
+import { useFiling } from '@/shared/practice'
 import { ReportFrame } from './frame'
 import { REPORT_MESSAGES } from './messages'
 
@@ -165,10 +166,12 @@ function Form({ declaration: d }: { declaration: Declaration }) {
 function FileForm({ id, onDone }: { id: string; onDone: (notice: string) => void }) {
   const m = useMessages(REPORT_MESSAGES)
   const { api } = useRegister()
+  const filing = useFiling()
   const [filedOn, setFiledOn] = useState(today)
   return (
-    <RecordForm submit={m.declarations.file} onDone={onDone} onSubmit={() => api.fileDeclaration(id, filedOn)}>
+    <RecordForm submit={m.declarations.file} onDone={onDone} onSubmit={() => filing.submit(async () => (await api.fileDeclaration(id, filedOn), id))}>
       <TextField type="date" label={m.returns.filedOn} value={filedOn} max={today()} onChange={setFiledOn} required />
+      {filing.question}
     </RecordForm>
   )
 }

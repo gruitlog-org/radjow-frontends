@@ -33,6 +33,8 @@ const fr: ApiErrorMessages = {
   restore_not_empty: 'Une sauvegarde ne se restaure que dans une brasserie vide, et celle-ci contient déjà des données',
   restore_already_here: 'Cette sauvegarde se trouve déjà dans une autre brasserie de cette installation',
   push_not_possible: 'Les notifications ne fonctionnent pas dans ce navigateur',
+  started_for_real: 'Cette brasserie a démarré pour de bon : le registre ne peut plus être effacé',
+  restore_practice: 'C’est la sauvegarde d’un exercice. Elle ne peut pas aller dans une brasserie qui a démarré pour de bon.',
   backup_damaged: 'Ce fichier n’est pas une sauvegarde complète. Rien n’a été restauré.',
   week_not_over: 'Cette semaine n’est pas encore terminée',
   return_changed: 'Les chiffres ont changé entre-temps. Vérifiez-les à nouveau.',

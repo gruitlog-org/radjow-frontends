@@ -16,6 +16,7 @@ import { Gate, signOut } from '@/shared/gate'
 import { useLocale, useMessages } from '@/shared/i18n'
 import { LanguagePicker } from '@/shared/i18n/language-picker'
 import { OrgProvider, useOrg } from '@/shared/org-context'
+import { PracticeBanner } from '@/shared/practice'
 import { PushSwitch } from '@/shared/push-switch'
 import { useReloadWhenIdle } from '@/shared/reload-when-idle'
 import { BREW_MESSAGES } from './messages'
@@ -58,6 +59,7 @@ export default function App() {
               </div>
             }
           >
+            <PracticeBanner />
             <Brewhouse screen={screen} />
           </Gate>
         </main>

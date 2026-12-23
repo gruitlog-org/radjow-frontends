@@ -116,3 +116,28 @@ test('the public demo says so, until when, and where to get your own', async ({ 
   await expect(page.getByTestId('demo-banner')).toContainText('15:30')
   await expect(page.getByRole('link', { name: 'Installeer je eigen gruitlog' })).toHaveAttribute('href', 'https://radjow.example/install')
 })
+
+test('a practising brewery says so on every screen and every page of paper, and starts for real only knowingly', async ({ page }) => {
+  const state = installation({ org: { ...brewery, practising: true } })
+  await serve(page, state)
+  await page.goto('/console')
+  await expect(page.getByTestId('practice-banner')).toBeVisible()
+  await expect(page.getByTestId('practice-stamp')).toBeHidden()
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByTestId('practice-stamp')).toBeVisible()
+  await expect(page.getByTestId('practice-stamp')).toHaveText('OEFENING')
+  await page.emulateMedia({ media: 'screen' })
+
+  await page.getByRole('link', { name: 'Opnieuw beginnen of echt starten' }).click()
+  await page.getByRole('button', { name: 'Echt starten' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Nummer van je volgende brouwsel').fill('88')
+  await dialog.getByRole('button', { name: 'Echt starten' }).click()
+  // Not without the box ticked.
+  expect(state.started).toBeUndefined()
+  await dialog.getByLabel('Ik begrijp dat ik hierna niets meer kan wissen.').check()
+  await dialog.getByRole('button', { name: 'Echt starten' }).click()
+  await expect(page.getByRole('status')).toContainText('telt vanaf nu echt')
+  await expect(page.getByTestId('practice-banner')).toHaveCount(0)
+  expect(state.started).toEqual({ keep: 'lists', brewNumber: 88 })
+})

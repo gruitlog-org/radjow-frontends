@@ -10,6 +10,7 @@ import { daysUntil, formatDay, formatMoney, formatScaled, today } from '@/regist
 import { useLoaded, useRegister } from '@/register/use-register'
 import { useLocale, useMessages } from '@/shared/i18n'
 import { useOrg } from '@/shared/org-context'
+import { useFiling } from '@/shared/practice'
 import { BreweryHead, ReportFrame } from './frame'
 import { REPORT_MESSAGES } from './messages'
 import { RateCard } from './rate-card'
@@ -164,15 +165,17 @@ function FileForm({ week, onDone }: { week: OpenWeek; onDone: (notice: string) =
   const m = useMessages(REPORT_MESSAGES).returns
   const { locale } = useLocale()
   const { api } = useRegister()
+  const filing = useFiling()
   const [reference, setReference] = useState('')
   const [filedOn, setFiledOn] = useState(today)
   return (
-    <RecordForm submit={m.file} onDone={onDone} onSubmit={() => api.fileReturn({ from: week.from, totalCents: week.totalCents, reference, filedOn })}>
+    <RecordForm submit={m.file} onDone={onDone} onSubmit={() => filing.submit(async () => (await api.fileReturn({ from: week.from, totalCents: week.totalCents, reference, filedOn })).id)}>
       <p>
         {m.total}: <strong className="font-mono">{formatMoney(week.totalCents, locale)}</strong>. {m.fileHint}
       </p>
       <TextField label={m.reference} value={reference} onChange={setReference} required />
       <TextField type="date" label={m.filedOn} value={filedOn} max={today()} onChange={setFiledOn} required />
+      {filing.question}
     </RecordForm>
   )
 }

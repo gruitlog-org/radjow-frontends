@@ -64,10 +64,10 @@ export function SelectField({ label, value, onChange, options, hint, optional, e
     </Field>
   )
 }
-export function CheckField({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+export function CheckField({ label, checked, onChange, required }: { label: string; checked: boolean; onChange: (checked: boolean) => void; required?: boolean }) {
   return (
     <label className="flex items-center gap-2 text-sm">
-      <input type="checkbox" className="size-4 accent-foreground" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" className="size-4 accent-foreground" required={required} checked={checked} onChange={(e) => onChange(e.target.checked)} />
       {label}
     </label>
   )

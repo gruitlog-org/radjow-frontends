@@ -8,7 +8,7 @@ export interface Table {
   columns: string[]
   rows: Cell[][]
 }
-export type Brewery = Pick<Organization, 'name' | 'locale' | 'address' | 'warehousekeeperNo' | 'warehouseNo' | 'paymentMode'>
+export type Brewery = Pick<Organization, 'name' | 'locale' | 'address' | 'warehousekeeperNo' | 'warehouseNo' | 'paymentMode'> & Partial<Pick<Organization, 'practising' | 'startedOn'>> & { firstBrewNo?: number }
 export interface Backup {
   format: 'radjow-backup'
   version: 1
@@ -20,6 +20,7 @@ export interface Backup {
 }
 export interface Contents {
   lastBackupAt: string | null
+  firstBrewNo: number
   tables: { name: string; columns: string[]; rows: number }[]
 }
 type Progress = (done: number, total: number) => void
@@ -57,8 +58,8 @@ async function readOnce(org: string, contents: Contents, progress: Progress): Pr
 export async function makeBackup(org: string, progress: Progress = () => {}): Promise<Backup> {
   for (;;) {
     const contents = await getContents(org)
-    const { name, locale, address, warehousekeeperNo, warehouseNo, paymentMode } = await getOrganization(org)
-    const brewery = { name, locale, address, warehousekeeperNo, warehouseNo, paymentMode }
+    const { name, locale, address, warehousekeeperNo, warehouseNo, paymentMode, practising, startedOn } = await getOrganization(org)
+    const brewery = { name, locale, address, warehousekeeperNo, warehouseNo, paymentMode, practising, startedOn, firstBrewNo: contents.firstBrewNo }
     const tables = await readOnce(org, contents, progress)
     const now = await getContents(org)
     if (now.tables.every((t) => t.rows === tables[t.name]?.rows.length)) return { format: 'radjow-backup', version: 1, madeAt: new Date().toISOString(), brewery, tables, sha256: await sealed(brewery, tables) }

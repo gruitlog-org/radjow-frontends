@@ -12,9 +12,11 @@ export interface Installation {
   installer: boolean
   members: Member[]
   demoExpiresAt?: string
+  // What was sent to start for real.
+  started?: unknown
 }
 
-export const brewery: Organization = { id: 'org-1', name: 'Brouwerij De Proef', locale: 'nl', address: null, warehousekeeperNo: null, warehouseNo: null, paymentMode: 'immediate', createdAt: '2027-01-01T00:00:00.000Z' }
+export const brewery: Organization = { id: 'org-1', name: 'Brouwerij De Proef', locale: 'nl', address: null, warehousekeeperNo: null, warehouseNo: null, paymentMode: 'immediate', practising: false, startedOn: null, createdAt: '2027-01-01T00:00:00.000Z' }
 const member = (id: string, email: string, role: Role, status: Member['status'], you = false): Member => ({ id, email, role, status, you, invitedAt: '2027-01-01T00:00:00.000Z', acceptedAt: null })
 
 export function installation(over: Partial<Installation> = {}): Installation {
@@ -36,7 +38,7 @@ export async function serve(page: Page, state: Installation) {
   function answer(method: string, url: string, input: () => Record<string, string>): { status: number; body: unknown } {
     const path = new URL(url).pathname.replace('/api/organizations', '')
     const ok = (body: unknown, status = 200) => ({ status, body })
-    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role, demoExpiresAt: state.demoExpiresAt ?? null }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer, ...(state.demoExpiresAt ? { installUrl: 'https://radjow.example' } : {}) })
+    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role, demoExpiresAt: state.demoExpiresAt ?? null, practising: state.org.practising }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer, ...(state.demoExpiresAt ? { installUrl: 'https://radjow.example' } : {}) })
     if (path === '' && method === 'POST') {
       state.org = { ...brewery, name: input().name }
       state.canCreate = false
@@ -56,6 +58,12 @@ export async function serve(page: Page, state: Installation) {
     }
     // The register is empty here; what it does is tested for real in e2e-full/.
     if (method === 'GET' && /^\/org-1\/(partners|materials|formats|vessels|recipes|material-lots|brews|lots)$/.test(path)) return ok([])
+    if (path === '/org-1/backup') return ok({ lastBackupAt: null, firstBrewNo: 1, tables: [{ name: 'brews', columns: [], rows: state.org!.practising ? 3 : 0 }] })
+    if (path === '/org-1/practice/start') {
+      Object.assign(state.org!, { practising: false, startedOn: '2027-01-05' })
+      state.started = input()
+      return ok({ ok: true })
+    }
     if (path === '/org-1/push') return ok({ publicKey: null })
     if (path === '/org-1/tasks') return ok({ today: '2026-12-22', tasks: state.org?.address && state.org.warehousekeeperNo && state.org.warehouseNo ? [] : [{ kind: 'details', due: null, about: {}, target: null }] })
     const id = path.match(/^\/org-1\/members\/(\w+)$/)?.[1]

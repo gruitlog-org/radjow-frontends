@@ -1,22 +1,25 @@
 import { Link, Outlet } from '@tanstack/react-router'
 import { useMessages } from '@/shared/i18n'
+import { useOrg } from '@/shared/org-context'
 import { PageTitle } from '../../components/page-title'
 import { ADMIN_MESSAGES } from '../../messages'
 
 const SETTINGS_NAV = [
   { key: 'brewery', to: '/settings/brewery' },
   { key: 'backup', to: '/settings/backup' },
+  { key: 'practice', to: '/settings/practice' },
   { key: 'preferences', to: '/settings/preferences' },
 ] as const
 
 export default function SettingsLayout() {
   const m = useMessages(ADMIN_MESSAGES)
+  const demo = Boolean(useOrg().currentOrg?.demoExpiresAt)
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={m.nav.settings} />
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-10">
         <nav className="flex shrink-0 gap-1 overflow-x-auto lg:w-48 lg:flex-col">
-          {SETTINGS_NAV.map((item) => (
+          {SETTINGS_NAV.filter((item) => !demo || item.key !== 'practice').map((item) => (
             <Link
               key={item.to}
               to={item.to}

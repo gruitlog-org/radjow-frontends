@@ -11,14 +11,16 @@ import { download, fileName, getContents, makeBackup, markMade, openBackup, rest
 import { sheet, type SheetName } from '../../lib/sheets'
 import { ADMIN_MESSAGES } from '../../messages'
 import { BACKUP_MESSAGES } from './backup-messages'
+import { PRACTICE_PAGE } from './practice-messages'
 
 const SHEETS: SheetName[] = ['journal', 'brews', 'lots']
 
 export default function BackupPage() {
   const m = useMessages(ADMIN_MESSAGES)
+  const p = useMessages(PRACTICE_PAGE)
   const org = useOrg().currentOrg!
   if (org.role !== 'admin') return <p className="text-sm text-muted-foreground">{m.brewery.readOnly}</p>
-  return <BackupOf key={org.id} id={org.id} name={org.name} />
+  return <BackupOf key={org.id} id={org.id} name={org.practising ? `${org.name} ${p.file}` : org.name} />
 }
 
 function BackupOf({ id, name }: { id: string; name: string }) {
@@ -129,6 +131,8 @@ function BackupOf({ id, name }: { id: string; name: string }) {
                   <span className="font-medium">{t.found(found.brewery.name, formatMoment(found.madeAt, locale))}</span>
                   <br />
                   {t.holds(rowsIn(found, 'brews'), rowsIn(found, 'stock_movements'))}
+                  <br />
+                  {found.brewery.practising ? t.ofPractice : t.ofReal}
                 </p>
                 <div>
                   <Button onClick={() => void restore(found)} disabled={busy !== null}>

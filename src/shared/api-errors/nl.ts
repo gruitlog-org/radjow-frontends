@@ -33,6 +33,8 @@ const nl = {
   restore_not_empty: 'Een back-up terugzetten kan alleen in een lege brouwerij, en hier staat al iets in',
   restore_already_here: 'Deze back-up staat al in een andere brouwerij op deze installatie',
   push_not_possible: 'Meldingen lukken niet in deze browser',
+  started_for_real: 'Deze brouwerij is echt gestart: het register kan niet meer gewist worden',
+  restore_practice: 'Dit is een back-up van een oefening. Die kan niet in een brouwerij die echt gestart is.',
   backup_damaged: 'Dit bestand is geen volledige back-up. Er is niets teruggezet.',
   week_not_over: 'Deze week is nog niet voorbij',
   return_changed: 'De cijfers zijn intussen veranderd. Kijk ze opnieuw na.',

@@ -33,6 +33,8 @@ const en: ApiErrorMessages = {
   restore_not_empty: 'A backup can only be restored into an empty brewery, and this one already has something in it',
   restore_already_here: 'This backup is already in another brewery on this installation',
   push_not_possible: 'Notifications don’t work in this browser',
+  started_for_real: 'This brewery has started for real: its register can no longer be wiped',
+  restore_practice: 'This is a backup of a practice. It cannot go into a brewery that has started for real.',
   backup_damaged: 'This file is not a complete backup. Nothing was restored.',
   week_not_over: 'This week is not over yet',
   return_changed: 'The figures have changed in the meantime. Check them again.',

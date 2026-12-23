@@ -14,6 +14,12 @@ mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-proxy-server'] })
 const context = await browser.newContext({ locale: 'nl-BE', timezoneId: 'Europe/Brussels', viewport: { width: 1024, height: 640 }, deviceScaleFactor: 2, colorScheme: 'light' })
 const page = await context.newPage()
+// The example practises (that is how it was filled); the pictures are of a brewery at work.
+await context.route('**/api/organizations/memberships', async (route) => {
+  const response = await route.fetch()
+  const body = await response.json()
+  await route.fulfill({ response, json: { ...body, memberships: body.memberships.map((m) => ({ ...m, practising: false })) } })
+})
 await page.goto(`${BASE}/console`)
 await page.locator('a[href*="/login"]').first().click()
 await page.getByLabel('Name').fill('An Brouwer')

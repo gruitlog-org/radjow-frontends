@@ -43,6 +43,8 @@ export interface Membership {
   role: Role
   // Only in the public demo: when this brewery is deleted.
   demoExpiresAt?: string | null
+  // Trying it out: nothing counts yet (shared/practice.tsx).
+  practising?: boolean
 }
 export const getMemberships = () => request<{ memberships: Membership[]; canCreateOrganization: boolean; instanceAdmin: boolean; installUrl?: string | null }>('/memberships')
 
@@ -56,9 +58,12 @@ export interface Organization {
   warehousekeeperNo: string | null
   warehouseNo: string | null
   paymentMode: PaymentMode
+  practising: boolean
+  // The day it started for real.
+  startedOn: string | null
   createdAt: string
 }
-export type OrganizationChange = Partial<Omit<Organization, 'id' | 'createdAt'>>
+export type OrganizationChange = Partial<Omit<Organization, 'id' | 'createdAt' | 'practising' | 'startedOn'>>
 export const createOrganization = (name: string, locale: Locale) => request<Organization>('', 'POST', { name, locale })
 export const getOrganization = (id: string) => request<Organization>(at(id))
 export const updateOrganization = (id: string, change: OrganizationChange) => request<Organization>(at(id), 'PATCH', change)
