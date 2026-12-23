@@ -8,7 +8,7 @@ self.addEventListener('push', (event) => {
   } catch {
     // not ours
   }
-  event.waitUntil(self.registration.showNotification(data.title || 'gruitlog', { body: data.body || '', tag: data.tag, data: { url: data.url || '/' }, icon: '/icons/brew-192.png' }))
+  event.waitUntil(self.registration.showNotification(data.title || 'gruitlog', { body: data.body || '', tag: data.tag, data: { url: data.url || '/' }, icon: '/icons/brew-192.png?v=712ee4a7' }))
 })
 
 self.addEventListener('notificationclick', (event) => {
