@@ -54,6 +54,14 @@ describe('the backup file', () => {
     expect(await openBackup(JSON.stringify(backup))).toEqual(backup)
   })
 
+  it('opens a file from before the new name too, and no other', async () => {
+    serve()
+    const backup = await makeBackup('o1')
+    expect(backup.format).toBe('gruitlog-backup')
+    expect((await openBackup(JSON.stringify({ ...backup, format: 'radjow-backup' })))?.tables).toEqual(backup.tables)
+    expect(await openBackup(JSON.stringify({ ...backup, format: 'other-backup' }))).toBeNull()
+  })
+
   it('starts again when something was recorded meanwhile', async () => {
     const backend = serve({ grows: true })
     await makeBackup('o1')

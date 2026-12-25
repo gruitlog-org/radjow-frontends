@@ -10,7 +10,8 @@ export interface Table {
 }
 export type Brewery = Pick<Organization, 'name' | 'locale' | 'address' | 'warehousekeeperNo' | 'warehouseNo' | 'paymentMode'> & Partial<Pick<Organization, 'practising' | 'startedOn'>> & { firstBrewNo?: number }
 export interface Backup {
-  format: 'radjow-backup'
+  // radjow-backup: a file from before 0.9.0, the same inside.
+  format: 'gruitlog-backup' | 'radjow-backup'
   version: 1
   madeAt: string
   brewery: Brewery
@@ -62,7 +63,7 @@ export async function makeBackup(org: string, progress: Progress = () => {}): Pr
     const brewery = { name, locale, address, warehousekeeperNo, warehouseNo, paymentMode, practising, startedOn, firstBrewNo: contents.firstBrewNo }
     const tables = await readOnce(org, contents, progress)
     const now = await getContents(org)
-    if (now.tables.every((t) => t.rows === tables[t.name]?.rows.length)) return { format: 'radjow-backup', version: 1, madeAt: new Date().toISOString(), brewery, tables, sha256: await sealed(brewery, tables) }
+    if (now.tables.every((t) => t.rows === tables[t.name]?.rows.length)) return { format: 'gruitlog-backup', version: 1, madeAt: new Date().toISOString(), brewery, tables, sha256: await sealed(brewery, tables) }
   }
 }
 
@@ -72,7 +73,7 @@ export const rowsIn = (backup: Backup, table: string) => backup.tables[table]?.r
 export async function openBackup(text: string): Promise<Backup | null> {
   try {
     const b = JSON.parse(text) as Backup
-    if (b.format !== 'radjow-backup' || b.version !== 1 || b.sha256 !== (await sealed(b.brewery, b.tables))) return null
+    if (!['gruitlog-backup', 'radjow-backup'].includes(b.format) || b.version !== 1 || b.sha256 !== (await sealed(b.brewery, b.tables))) return null
     return b
   } catch {
     return null

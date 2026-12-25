@@ -27,7 +27,7 @@ export async function serve(page: Page, state: Installation) {
   // The addresses radjow-bff gives the screens.
   await page.route(/\/console(\/|$)/, async (route) => route.fulfill({ response: await route.fetch({ url: new URL('/admin.html', route.request().url()).href }) }))
   await page.route(/^[^/]*\/\/[^/]+\/$/, async (route) => route.fulfill({ response: await route.fetch({ url: new URL('/brew.html', route.request().url()).href }) }))
-  await page.route('**/version', (route) => route.fulfill({ json: { release: '0.1.0', source_url: 'https://github.com/radjow-org', installer: state.installer } }))
+  await page.route('**/version', (route) => route.fulfill({ json: { release: '0.1.0', source_url: 'https://github.com/gruitlog-org', installer: state.installer } }))
   await page.route('**/whoami', (route) => route.fulfill({ json: { sub: 'an', name: 'An Brouwer', email: 'an@brouwerij.test' } }))
   await page.route(/\/api\/organizations(\/|$)/, async (route) => {
     const request = route.request()
