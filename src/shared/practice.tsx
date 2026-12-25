@@ -4,7 +4,7 @@ import { useMessages, type Messages } from './i18n'
 import { useOrg } from './org-context'
 
 // A new brewery practises first: everything works, nothing counts, and it can
-// all be wiped until it starts for real (radjow-backend src/practice).
+// all be wiped until it starts for real (gruitlog-backend src/practice).
 const nl = {
   stamp: 'OEFENING',
   banner: 'Je bent aan het oefenen: probeer gerust alles, het telt nog niet.',

@@ -1,5 +1,5 @@
 // The Excel template: a brewery's lists, recipes and stock in one file, to
-// fill in and import (radjow-backend src/register/import.ts). It comes with
+// fill in and import (gruitlog-backend src/register/import.ts). It comes with
 // what is there already, so one file starts a brewery and adds to it later.
 import { LEVIES, MATERIAL_KINDS, VESSEL_KINDS, type Beer, type FinishedLot, type Format, type Material, type MaterialLot, type Partner, type Vessel } from '@/register/api'
 import { REGISTER_MESSAGES } from '@/register/messages'

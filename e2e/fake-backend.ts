@@ -1,4 +1,4 @@
-// radjow-bff and radjow-backend, as far as the screens see them, answered
+// gruitlog-bff and gruitlog-backend, as far as the screens see them, answered
 // inside the browser: every test starts with its own installation.
 import { test as base, expect, type Page } from '@playwright/test'
 import { guardCsp } from './csp-guard'
@@ -24,7 +24,7 @@ export function installation(over: Partial<Installation> = {}): Installation {
 }
 
 export async function serve(page: Page, state: Installation) {
-  // The addresses radjow-bff gives the screens.
+  // The addresses gruitlog-bff gives the screens.
   await page.route(/\/console(\/|$)/, async (route) => route.fulfill({ response: await route.fetch({ url: new URL('/admin.html', route.request().url()).href }) }))
   await page.route(/^[^/]*\/\/[^/]+\/$/, async (route) => route.fulfill({ response: await route.fetch({ url: new URL('/brew.html', route.request().url()).href }) }))
   await page.route('**/version', (route) => route.fulfill({ json: { release: '0.1.0', source_url: 'https://github.com/gruitlog-org', installer: state.installer } }))

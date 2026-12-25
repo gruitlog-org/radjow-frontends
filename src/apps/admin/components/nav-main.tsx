@@ -41,7 +41,7 @@ export function NavMain() {
           </SidebarMenuItem>
         ))}
         {installer && instanceAdmin && (
-          // Its own page behind radjow-bff, not a screen of the console: a full page load.
+          // Its own page behind gruitlog-bff, not a screen of the console: a full page load.
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip={m.installer}>
               <a href="/installer/">

@@ -1,4 +1,4 @@
-// What radjow-backend's register answers and takes (its src/register/).
+// What gruitlog-backend's register answers and takes (its src/register/).
 import { orgRequest } from '@/shared/api'
 import type { Unit } from './numbers'
 

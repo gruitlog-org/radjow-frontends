@@ -1,15 +1,15 @@
-// The pictures of the public site and its manual (radjow-bootstrapper,
+// The pictures of the public site and its manual (gruitlog-bootstrapper,
 // public/screenshots), in three languages. Never made by hand:
 //
-//   node dev.mjs demo         in the radjow repo, on a running installation
-//   node scripts/screenshots.mjs [../radjow-bootstrapper/public/screenshots]
+//   node dev.mjs demo         in the gruitlog repo, on a running installation
+//   node scripts/screenshots.mjs [../gruitlog-bootstrapper/public/screenshots]
 //
 // Signs in at the pretend provider. CHROMIUM_PATH: another browser than Playwright's.
 import { mkdirSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 
 const BASE = 'http://localhost:8887'
-const out = process.argv[2] ?? '../radjow-bootstrapper/public/screenshots'
+const out = process.argv[2] ?? '../gruitlog-bootstrapper/public/screenshots'
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-proxy-server'] })
 const context = await browser.newContext({ locale: 'nl-BE', timezoneId: 'Europe/Brussels', viewport: { width: 1024, height: 640 }, deviceScaleFactor: 2, colorScheme: 'light' })

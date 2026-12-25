@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { DEFAULT_SOURCE_URL, PRODUCT_NAME } from './product'
 
 // gruitlog is AGPL-3.0-or-later: an installation offers its users the source
-// of what it runs (section 13). radjow-bff's public /version tells where
+// of what it runs (section 13). gruitlog-bff's public /version tells where
 // (its SOURCE_URL setting, so a modified installation points to its own
 // fork), and which release runs.
 export interface VersionInfo {
   sourceUrl: string
   // "0.1.4"; null: straight from the repos; undefined: not known (yet).
   release?: string | null
-  // radjow-installer is behind this installation, at /installer/.
+  // gruitlog-installer is behind this installation, at /installer/.
   installer?: boolean
 }
 

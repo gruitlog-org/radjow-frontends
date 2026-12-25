@@ -3,7 +3,7 @@ import type { Role } from '@/shared/api'
 import { PRODUCT_NAME } from '@/shared/product'
 
 // The invitation to pass on yourself (a message, a mail), next to the one
-// gruitlog mails when that is set up (radjow-backend invite-mail.ts). In the brewery's language, and naming the address to
+// gruitlog mails when that is set up (gruitlog-backend invite-mail.ts). In the brewery's language, and naming the address to
 // sign in with: only that one gets in.
 interface Copy {
   roles: Record<Role, string>

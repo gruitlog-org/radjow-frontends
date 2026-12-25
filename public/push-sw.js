@@ -1,4 +1,4 @@
-// Shows a notification from radjow-backend (src/notify), also with every page
+// Shows a notification from gruitlog-backend (src/notify), also with every page
 // closed, and opens its page when it is tapped. It keeps no pages: without a
 // connection there is no register to look at.
 self.addEventListener('push', (event) => {

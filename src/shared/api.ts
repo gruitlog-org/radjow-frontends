@@ -1,5 +1,5 @@
-// Client for what radjow-bff serves: /whoami and /api/organizations (which
-// it passes on to radjow-backend). Same site, so the session cookie goes
+// Client for what gruitlog-bff serves: /whoami and /api/organizations (which
+// it passes on to gruitlog-backend). Same site, so the session cookie goes
 // along by itself.
 import { apiErrorText } from './api-errors'
 import type { Locale } from './i18n'

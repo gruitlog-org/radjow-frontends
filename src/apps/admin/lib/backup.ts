@@ -1,6 +1,6 @@
 // The brewery's whole register as one file on someone's own computer, and
 // such a file back into an empty brewery. Fetched and sent in pieces
-// (radjow-backend src/backup): the file itself is made here.
+// (gruitlog-backend src/backup): the file itself is made here.
 import { getOrganization, orgRequest, type Organization } from '@/shared/api'
 
 export type Cell = string | number | null

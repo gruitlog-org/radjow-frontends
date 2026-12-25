@@ -8,4 +8,4 @@ import { diskAssets } from './node-assets'
 
 const port = Number(process.env.PORT || 8080)
 const root = process.env.DIST || 'dist'
-serve({ fetch: createApp(diskAssets(root)).fetch, port }, () => console.log(`radjow-frontends serving ${root} on :${port}`))
+serve({ fetch: createApp(diskAssets(root)).fetch, port }, () => console.log(`gruitlog-frontends serving ${root} on :${port}`))

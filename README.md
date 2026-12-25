@@ -1,8 +1,8 @@
-# radjow-frontends
+# gruitlog-frontends
 
 gruitlog's screens. No address of its own:
-[radjow-bff](https://github.com/gruitlog-org/radjow-bff) serves them. What
-gruitlog is: [radjow](https://github.com/gruitlog-org/radjow).
+[gruitlog-bff](https://github.com/gruitlog-org/gruitlog-bff) serves them. What
+gruitlog is: [gruitlog](https://github.com/gruitlog-org/gruitlog).
 
 | Screen | Address | |
 |---|---|---|
@@ -23,7 +23,7 @@ translation does not compile.
 
 ## Run it
 
-Everything at once: `node dev.mjs` in the `radjow` repo. While that runs and
+Everything at once: `node dev.mjs` in the `gruitlog` repo. While that runs and
 you are signed in, `npm run dev` here gives hot reload:
 http://localhost:5173/admin.html.
 

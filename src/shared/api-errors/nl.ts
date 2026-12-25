@@ -1,4 +1,4 @@
-// radjow-backend's errors for the person at the screen (its src/errors.ts:
+// gruitlog-backend's errors for the person at the screen (its src/errors.ts:
 // the same codes and the same Dutch texts), plus two of the screens' own.
 const nl = {
   not_allowed: 'Je hebt hier geen toegang toe',

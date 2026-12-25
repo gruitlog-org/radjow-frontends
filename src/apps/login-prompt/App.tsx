@@ -5,7 +5,7 @@ import { useMessages } from '@/shared/i18n'
 import { LanguagePicker } from '@/shared/i18n/language-picker'
 import { LOGIN_PROMPT_MESSAGES } from './messages'
 
-// What radjow-bff answers (401) at any screen's address without a session:
+// What gruitlog-bff answers (401) at any screen's address without a session:
 // the address in the browser is the one to come back to.
 export default function App() {
   const m = useMessages(LOGIN_PROMPT_MESSAGES)

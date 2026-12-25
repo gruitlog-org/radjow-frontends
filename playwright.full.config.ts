@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 // All of gruitlog for real: these screens, the bff, the backend and its
 // database, with the pretend sign-in. Start it first: `node dev.mjs` in the
-// radjow repo (not after `node dev.mjs login`). Every run records new things
+// gruitlog repo (not after `node dev.mjs login`). Every run records new things
 // in that local database.
 export default defineConfig({
   testDir: './e2e-full',

@@ -76,7 +76,7 @@ const routeTree = rootRoute.addChildren([
   settingsRoute.addChildren([settingsIndexRoute, breweryRoute, importRoute, backupRoute, practiceRoute, preferencesRoute]),
 ])
 
-// Built, the console is at radjow-bff's /console; `npm run dev` serves this
+// Built, the console is at gruitlog-bff's /console; `npm run dev` serves this
 // screen by itself, at the root.
 export const router = createRouter({ routeTree, basepath: import.meta.env.PROD ? '/console' : '/' })
 

@@ -11,7 +11,7 @@ import { BreweryHead, ReportFrame } from './frame'
 import { REPORT_MESSAGES } from './messages'
 
 // Basislijst and the list of vessels, as customs has them with the permit
-// (radjow EXCISE.md): what each beer is made of, and in what.
+// (gruitlog EXCISE.md): what each beer is made of, and in what.
 export default function BaseListPage() {
   const all = useMessages(REPORT_MESSAGES)
   const m = all.baseList

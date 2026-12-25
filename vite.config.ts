@@ -8,14 +8,14 @@ import { CONTENT_SECURITY_POLICY } from './worker/csp.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // `npm run dev` (hot reload, port 5173) takes its data from the local
-// radjow-bff: sign in there first (http://localhost:8887), the cookie is for
+// gruitlog-bff: sign in there first (http://localhost:8887), the cookie is for
 // localhost as a whole. The bff only accepts changes from its own address.
 const BFF = 'http://localhost:8887'
 const bff = { target: BFF, headers: { Origin: BFF } }
 
 // One page per screen, each its own bundle: the phone in the brewhouse never
 // loads the console's code. A new screen: its name here, <name>.html (copy
-// brew.html), src/apps/<name>/, and its address in radjow-bff (src/index.ts).
+// brew.html), src/apps/<name>/, and its address in gruitlog-bff (src/index.ts).
 const APPS = ['admin', 'brew', 'login-prompt'] as const
 
 export default defineConfig({
