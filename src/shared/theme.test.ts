@@ -17,7 +17,7 @@ describe('theme', () => {
   it("is 'system' until one is picked, and ignores anything else stored", () => {
     stubBrowser({}, false)
     expect(storedTheme()).toBe('system')
-    stubBrowser({ 'radjow-theme': 'purple' }, false)
+    stubBrowser({ 'gruitlog-theme': 'purple' }, false)
     expect(storedTheme()).toBe('system')
   })
 

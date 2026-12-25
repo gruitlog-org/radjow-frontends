@@ -114,7 +114,7 @@ export function reloadWhenIdle(o: { idleMs: number; isBusy: () => boolean; lastA
 
 // Not twice for the same version: a reload that still got the old page
 // (a cache on the way) would otherwise reload again and again.
-export const RELOADED_FOR_KEY = 'radjow-reloaded-for'
+export const RELOADED_FOR_KEY = 'gruitlog-reloaded-for'
 
 export function firstReloadFor(src: string, storage: Pick<Storage, 'getItem' | 'setItem'> | null): boolean {
   try {

@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react'
 // globals.css's @custom-variant dark).
 export const THEMES = ['light', 'dark', 'system'] as const
 export type Theme = (typeof THEMES)[number]
-const STORAGE_KEY = 'radjow-theme'
+const STORAGE_KEY = 'gruitlog-theme'
 
 export function isTheme(value: unknown): value is Theme {
   return (THEMES as readonly unknown[]).includes(value)

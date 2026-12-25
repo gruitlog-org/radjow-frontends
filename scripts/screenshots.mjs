@@ -37,7 +37,7 @@ const settle = async (p) => {
   await p.waitForTimeout(300)
 }
 for (const lang of ['nl', 'fr', 'en']) {
-  await page.evaluate((l) => localStorage.setItem('radjow-locale', l), lang)
+  await page.evaluate((l) => localStorage.setItem('gruitlog-locale', l), lang)
   const shot = async (name, path, prepare) => {
     await page.goto(`${BASE}${path}`)
     await settle(page)

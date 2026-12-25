@@ -4,7 +4,7 @@ import type { Locale } from './i18n'
 
 // Which brewery the screen is about: the one picked last, else the first.
 // An installation normally has just one.
-const STORAGE_KEY = 'radjow-current-org'
+const STORAGE_KEY = 'gruitlog-current-org'
 
 function storedId(): string | null {
   try {

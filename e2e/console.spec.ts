@@ -55,7 +55,7 @@ test('invite, change a role, remove', async ({ page }) => {
     await page.getByRole('dialog').getByRole('button', { name: 'Iemand uitnodigen' }).click()
   }
   await invite('bram@brouwerij.test')
-  await expect(page.getByRole('textbox', { name: 'Stuur dit door' })).toHaveValue(/De Proef op gruitlog, als brouwer[\s\S]*bram@brouwerij\.test[\s\S]*https:\/\/radjow\.example\/console/)
+  await expect(page.getByRole('textbox', { name: 'Stuur dit door' })).toHaveValue(/De Proef op gruitlog, als brouwer[\s\S]*bram@brouwerij\.test[\s\S]*https:\/\/gruitlog\.example\/console/)
   await page.getByRole('button', { name: 'Sluiten' }).first().click()
 
   await invite('bram@brouwerij.test')
@@ -114,7 +114,7 @@ test('the public demo says so, until when, and where to get your own', async ({ 
   await serve(page, installation({ demoExpiresAt: '2027-01-05T14:30:00.000Z' }))
   await page.goto('/console')
   await expect(page.getByTestId('demo-banner')).toContainText('15:30')
-  await expect(page.getByRole('link', { name: 'Installeer je eigen gruitlog' })).toHaveAttribute('href', 'https://radjow.example/install')
+  await expect(page.getByRole('link', { name: 'Installeer je eigen gruitlog' })).toHaveAttribute('href', 'https://gruitlog.example/install')
 })
 
 test('a practising brewery says so on every screen and every page of paper, and starts for real only knowingly', async ({ page }) => {

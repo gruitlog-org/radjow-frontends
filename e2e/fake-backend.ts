@@ -38,7 +38,7 @@ export async function serve(page: Page, state: Installation) {
   function answer(method: string, url: string, input: () => Record<string, string>): { status: number; body: unknown } {
     const path = new URL(url).pathname.replace('/api/organizations', '')
     const ok = (body: unknown, status = 200) => ({ status, body })
-    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role, demoExpiresAt: state.demoExpiresAt ?? null, practising: state.org.practising }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer, ...(state.demoExpiresAt ? { installUrl: 'https://radjow.example' } : {}) })
+    if (path === '/memberships') return ok({ memberships: state.org ? [{ id: state.org.id, name: state.org.name, locale: state.org.locale, role: state.role, demoExpiresAt: state.demoExpiresAt ?? null, practising: state.org.practising }] : [], canCreateOrganization: state.canCreate, instanceAdmin: state.installer, ...(state.demoExpiresAt ? { installUrl: 'https://gruitlog.example' } : {}) })
     if (path === '' && method === 'POST') {
       state.org = { ...brewery, name: input().name }
       state.canCreate = false
@@ -54,7 +54,7 @@ export async function serve(page: Page, state: Installation) {
       if (state.members.some((m) => m.email === email)) return ok({ error: 'al lid', code: 'already_member' }, 409)
       const added = member(`m${state.members.length + 1}`, email, role as Role, 'pending')
       state.members.push(added)
-      return ok({ ...added, loginUrl: 'https://radjow.example/console', mailed: false }, 201)
+      return ok({ ...added, loginUrl: 'https://gruitlog.example/console', mailed: false }, 201)
     }
     // The register is empty here; what it does is tested for real in e2e-full/.
     if (method === 'GET' && /^\/org-1\/(partners|materials|formats|vessels|recipes|material-lots|brews|lots)$/.test(path)) return ok([])

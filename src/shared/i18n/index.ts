@@ -25,7 +25,7 @@ export function isLocale(value: unknown): value is Locale {
 
 // This browser's language, as last picked. A private window or blocked
 // storage just means "not picked".
-const STORAGE_KEY = 'radjow-locale'
+const STORAGE_KEY = 'gruitlog-locale'
 
 export function storedLocale(): Locale | null {
   try {
